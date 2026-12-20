@@ -3,7 +3,7 @@ const db=[
     "slug": "iphone-18-pro",
     "group": "iPhone",
     "name": "iPhone 18 Pro",
-    "description": "Из двух моделей Pro эта компактнее и легче на 38 г. На основной камере можно менять диафрагму, чтобы размыть фон портрета или оставить в фокусе несколько человек.",
+    "description": "Экран 6,3″, вес 211 г. На 38 г легче, чем Pro Max. На основной камере можно менять диафрагму, чтобы размыть фон или оставить в фокусе несколько человек.",
     "gallery": {
       "Burgundy": [
         "iphone-18-pro-burgundy-1.9bb9993f02039f92.webp",
@@ -320,7 +320,7 @@ const db=[
     "slug": "iphone-18-pro-max",
     "group": "iPhone",
     "name": "iPhone 18 Pro Max",
-    "description": "У Max тот же набор камер, что у Pro, и экран на 0,6 дюйма больше. На нём удобнее просматривать отснятое видео и подрезать ролики.",
+    "description": "Экран 6,9″ против 6,3″ у Pro. Набор камер у них одинаковый. Pro Max весит 249 г, на 38 г больше.",
     "gallery": {
       "Glacier": [
         "iphone-18-pro-max-glacier-1.234e3236ec74a01a.webp",
@@ -1332,7 +1332,9 @@ const db=[
       "White": [
         "iphone-air-finish-select-cloudwhite-202509.jpg",
         "salim-6f7d3ce088d0553aea.webp",
-        "salim-af49d2aa682e2b098f.webp"
+        "salim-af49d2aa682e2b098f.webp",
+        "iphone-air-finish-select-cloudwhite-202509_AV2.jpg",
+        "iphone-air-finish-unselect-gallery-1-202509.jpg"
       ]
     },
     "variants": [
@@ -1781,27 +1783,35 @@ const db=[
     "slug": "macbook-air-15",
     "group": "MacBook",
     "name": "MacBook Air 15″",
-    "description": "У 15-дюймовой модели больше места для двух окон рядом. На корпусе есть два порта Thunderbolt, разъём для наушников и магнитная зарядка MagSafe.",
+    "description": "На 15,3-дюймовом экране удобно расположить два окна рядом. Зарядка через MagSafe оставляет оба порта Thunderbolt свободными.",
     "gallery": {
       "Starlight": [
         "macbook-air-15-starlight-1.e1f43826dbb3c0b8.webp",
         "macbook-air-15-starlight-2-1200.06867d54ef5479cc.webp",
-        "macbook-air-15-starlight-3-1200.4636addab3749623.webp"
+        "macbook-air-15-starlight-3-1200.4636addab3749623.webp",
+        "macbook-air-size-select-202601-15inch.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ],
       "Sky Blue": [
         "macbook-air-15-sky-blue-1.483f6f0ed7d053e6.webp",
         "macbook-air-15-sky-blue-2-1200.b0b74179d6c27476.webp",
-        "macbook-air-15-sky-blue-3-1200.4c5748e525f865fc.webp"
+        "macbook-air-15-sky-blue-3-1200.4c5748e525f865fc.webp",
+        "macbook-air-size-select-202601-15inch.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ],
       "Midnight": [
         "macbook-air-15-midnight-1.8844bb6f2f77d6eb.webp",
         "macbook-air-15-midnight-2-1200.2420bc30108c2f75.webp",
-        "macbook-air-15-midnight-3-1200.b020345207c6d683.webp"
+        "macbook-air-15-midnight-3-1200.b020345207c6d683.webp",
+        "macbook-air-size-select-202601-15inch.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ],
       "Silver": [
         "macbook-air-15-silver-1.81202046e994123b.webp",
         "macbook-air-15-silver-2-1200.55bbbf0bdafb9de4.webp",
-        "macbook-air-15-silver-3-1200.1856dab40c626a10.webp"
+        "macbook-air-15-silver-3-1200.1856dab40c626a10.webp",
+        "macbook-air-size-select-202601-15inch.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ]
     },
     "variants": [
@@ -1815,7 +1825,7 @@ const db=[
         "price": 122000,
         "ram": "16 ГБ",
         "ssd": "512 ГБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-1",
@@ -1827,7 +1837,7 @@ const db=[
         "price": 123000,
         "ram": "16 ГБ",
         "ssd": "512 ГБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-2",
@@ -1839,7 +1849,7 @@ const db=[
         "price": 125000,
         "ram": "16 ГБ",
         "ssd": "512 ГБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-3",
@@ -1851,7 +1861,7 @@ const db=[
         "price": 131000,
         "ram": "16 ГБ",
         "ssd": "512 ГБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-4",
@@ -1863,7 +1873,7 @@ const db=[
         "price": 154000,
         "ram": "16 ГБ",
         "ssd": "1 ТБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-5",
@@ -1875,7 +1885,7 @@ const db=[
         "price": 156000,
         "ram": "16 ГБ",
         "ssd": "1 ТБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-6",
@@ -1887,7 +1897,7 @@ const db=[
         "price": 158000,
         "ram": "16 ГБ",
         "ssd": "1 ТБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-7",
@@ -1899,7 +1909,7 @@ const db=[
         "price": 165000,
         "ram": "16 ГБ",
         "ssd": "1 ТБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-8",
@@ -1911,7 +1921,7 @@ const db=[
         "price": 171000,
         "ram": "24 ГБ",
         "ssd": "512 ГБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-9",
@@ -1923,7 +1933,7 @@ const db=[
         "price": 171000,
         "ram": "24 ГБ",
         "ssd": "512 ГБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-10",
@@ -1935,7 +1945,7 @@ const db=[
         "price": 171000,
         "ram": "24 ГБ",
         "ssd": "512 ГБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-11",
@@ -1947,7 +1957,7 @@ const db=[
         "price": 187500,
         "ram": "24 ГБ",
         "ssd": "1 ТБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-12",
@@ -1959,7 +1969,7 @@ const db=[
         "price": 189000,
         "ram": "32 ГБ",
         "ssd": "512 ГБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-13",
@@ -1971,7 +1981,7 @@ const db=[
         "price": 189000,
         "ram": "32 ГБ",
         "ssd": "512 ГБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-14",
@@ -1983,7 +1993,7 @@ const db=[
         "price": 189000,
         "ram": "32 ГБ",
         "ssd": "512 ГБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-15",
@@ -1995,7 +2005,7 @@ const db=[
         "price": 189000,
         "ram": "32 ГБ",
         "ssd": "512 ГБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-16",
@@ -2007,7 +2017,7 @@ const db=[
         "price": 216000,
         "ram": "32 ГБ",
         "ssd": "1 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-17",
@@ -2019,7 +2029,7 @@ const db=[
         "price": 216000,
         "ram": "32 ГБ",
         "ssd": "1 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-18",
@@ -2031,7 +2041,7 @@ const db=[
         "price": 216000,
         "ram": "32 ГБ",
         "ssd": "1 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-19",
@@ -2043,7 +2053,7 @@ const db=[
         "price": 216000,
         "ram": "32 ГБ",
         "ssd": "1 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-20",
@@ -2055,7 +2065,7 @@ const db=[
         "price": 245000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       },
       {
         "id": "macbook-air-15-21",
@@ -2067,7 +2077,7 @@ const db=[
         "price": 252000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "RU"
+        "kit": "Версия RU"
       },
       {
         "id": "macbook-air-15-22",
@@ -2079,7 +2089,7 @@ const db=[
         "price": 252000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "RU"
+        "kit": "Версия RU"
       },
       {
         "id": "macbook-air-15-23",
@@ -2091,7 +2101,7 @@ const db=[
         "price": 252000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "RU"
+        "kit": "Версия RU"
       },
       {
         "id": "macbook-air-15-24",
@@ -2103,7 +2113,7 @@ const db=[
         "price": 254000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "RU"
+        "kit": "Версия RU"
       },
       {
         "id": "macbook-air-15-25",
@@ -2115,7 +2125,7 @@ const db=[
         "price": 260000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-26",
@@ -2127,7 +2137,7 @@ const db=[
         "price": 260000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-27",
@@ -2139,7 +2149,7 @@ const db=[
         "price": 260000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-28",
@@ -2151,7 +2161,7 @@ const db=[
         "price": 260000,
         "ram": "32 ГБ",
         "ssd": "2 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-29",
@@ -2163,7 +2173,7 @@ const db=[
         "price": 308000,
         "ram": "32 ГБ",
         "ssd": "4 ТБ",
-        "kit": "RU"
+        "kit": "Версия RU"
       },
       {
         "id": "macbook-air-15-30",
@@ -2175,7 +2185,7 @@ const db=[
         "price": 308000,
         "ram": "32 ГБ",
         "ssd": "4 ТБ",
-        "kit": "RU"
+        "kit": "Версия RU"
       },
       {
         "id": "macbook-air-15-31",
@@ -2187,7 +2197,7 @@ const db=[
         "price": 308000,
         "ram": "32 ГБ",
         "ssd": "4 ТБ",
-        "kit": "RU"
+        "kit": "Версия RU"
       },
       {
         "id": "macbook-air-15-32",
@@ -2199,7 +2209,7 @@ const db=[
         "price": 309000,
         "ram": "32 ГБ",
         "ssd": "4 ТБ",
-        "kit": "70 Вт"
+        "kit": "Адаптер 70 Вт"
       },
       {
         "id": "macbook-air-15-33",
@@ -2211,7 +2221,7 @@ const db=[
         "price": 342000,
         "ram": "32 ГБ",
         "ssd": "4 ТБ",
-        "kit": "Без отметки"
+        "kit": "Стандартная"
       }
     ],
     "specs": [
@@ -2232,8 +2242,8 @@ const db=[
   {
     "slug": "ipad-air",
     "group": "iPad",
-    "name": "iPad Air",
-    "description": "На ламинированном экране штрих виден прямо под кончиком пера. Через USB-C можно подключить внешний монитор.",
+    "name": "iPad Air (M4)",
+    "description": "Apple Pencil Pro крепится к боковой грани и заряжается от планшета. Через USB-C можно подключить внешний монитор.",
     "gallery": {
       "Blue": [
         "ipad-air-blue-1.730b867f26600477.webp",
@@ -2265,6 +2275,10 @@ const db=[
     ],
     "specs": [
       [
+        "Экран",
+        "11″ или 13″ · уточним при заказе"
+      ],
+      [
         "Чип",
         "Apple M4"
       ],
@@ -2282,28 +2296,35 @@ const db=[
     "slug": "ipad-mini-7",
     "group": "iPad",
     "name": "iPad mini 7",
-    "description": "Компактный планшет для чтения и заметок. При наведении Apple Pencil Pro на экран видно, где начнётся штрих.",
+    "description": "Экран 8,3″ и поддержка Apple Pencil Pro. Ещё до касания видно, где начнётся штрих.",
     "gallery": {
       "Blue": [
         "salim-38e6ab760a6cc556e4.webp",
         "salim-124896e7cde8e6692a.webp",
-        "salim-6471e7ac4f68448c19.webp"
+        "salim-6471e7ac4f68448c19.webp",
+        "ipad-mini-finish-unselect-gallery-1-202410.jpg",
+        "ipad-mini-finish-unselect-gallery-3-202410.jpg"
       ],
       "Space Gray": [
         "salim-22ab4b2e8972890f78.webp",
         "salim-2d06257b3fb81b0ffc.webp",
-        "salim-13ea3dc2b58ece144a.webp"
+        "salim-13ea3dc2b58ece144a.webp",
+        "ipad-mini-finish-unselect-gallery-1-202410.jpg",
+        "ipad-mini-finish-unselect-gallery-3-202410.jpg"
       ],
       "Purple": [
         "salim-32e70223a4902a4d19.webp",
         "salim-40ab839cd116054f93.webp",
         "salim-8150a203d9071dd4e8.webp",
-        "salim-8cf425347b131fdbd7.webp"
+        "salim-8cf425347b131fdbd7.webp",
+        "ipad-mini-finish-unselect-gallery-2-202410.jpg"
       ],
       "Starlight": [
         "salim-4960b268e3df5fcb26.webp",
         "salim-179e4d7d268fb827d5.webp",
-        "salim-e7187fdafef2bdd683.webp"
+        "salim-e7187fdafef2bdd683.webp",
+        "ipad-mini-finish-unselect-gallery-1-202410.jpg",
+        "ipad-mini-finish-unselect-gallery-3-202410.jpg"
       ]
     },
     "variants": [
@@ -2448,18 +2469,35 @@ const db=[
     "slug": "apple-watch-ultra-3",
     "group": "Watch",
     "name": "Apple Watch Ultra 3",
-    "description": "Кнопку действия можно настроить на запуск тренировки. Для маршрутов есть компас и двухчастотный GPS.",
+    "description": "Для плавания подойдёт Ocean Band, для бега — лёгкий Trail Loop. У Alpine Loop застёжка в виде крючка. Перед заказом проверьте размер ремешка.",
     "gallery": {
-      "Black": [
-        "dec09-apple-watch-ultra-3-black-1.2ac7d1212843ad3a.webp",
-        "dec09-apple-watch-ultra-3-black-2.445a684f3e2fb93d.webp",
-        "dec09-apple-watch-ultra-3-black-3.66a0bee469c765b7.webp"
+      "Trail": [
+        "MG9T4ref_AV1.jpg",
+        "MG9T4ref_AV2.jpg",
+        "MG9T4ref.jpg",
+        "ultra-case-unselect-gallery-3-202509.jpg",
+        "ultra3-black-titanium-black_AV3.jpg"
       ],
-      "Natural": [
-        "shop-apple-watch-ultra-3-natural-official-4-demo.057a3a0a660dc964.webp",
-        "shop-apple-watch-ultra-3-natural-official-3-demo.a9dbca2a6b1f188a.webp",
-        "dec09-apple-watch-ultra-3-natural-3.394552fc6fdb9641.webp",
-        "dec09-apple-watch-ultra-3-natural-4.94c9401a4b8e5cd9.webp"
+      "Alpine": [
+        "MG9G4ref_AV1.jpg",
+        "MG9G4ref_AV2.jpg",
+        "MG9G4ref.jpg",
+        "ultra-case-unselect-gallery-3-202509.jpg",
+        "ultra3-black-titanium-black_AV3.jpg"
+      ],
+      "Ocean": [
+        "ultra3-black-titanium-black.jpg",
+        "ultra3-black-titanium-black_AV1.jpg",
+        "ultra3-black-titanium-black_AV2.jpg",
+        "ultra-case-unselect-gallery-3-202509.jpg",
+        "ultra3-black-titanium-black_AV3.jpg"
+      ],
+      "BlueOcean": [
+        "ultra3-natural-titanium-anchor-blue.jpg",
+        "ultra3-natural-titanium-anchor-blue_AV1.jpg",
+        "ultra3-natural-titanium-anchor-blue_AV2.jpg",
+        "ultra-case-unselect-gallery-2-202509.jpg",
+        "ultra3-black-titanium-black_AV3.jpg"
       ]
     },
     "variants": [
@@ -2468,9 +2506,10 @@ const db=[
         "color": "Black",
         "label": "Чёрный",
         "hex": "#29292f",
-        "storage": "49 мм · Угольный Loop · S/M",
+        "storage": "49 мм · Чёрно-серый Trail Loop · S/M",
         "sim": "",
-        "price": 54500
+        "price": 54500,
+        "galleryKey": "Trail"
       },
       {
         "id": "apple-watch-ultra-3-1",
@@ -2479,7 +2518,8 @@ const db=[
         "hex": "#29292f",
         "storage": "49 мм · Чёрный Alpine Loop · M",
         "sim": "",
-        "price": 57000
+        "price": 57000,
+        "galleryKey": "Alpine"
       },
       {
         "id": "apple-watch-ultra-3-2",
@@ -2488,7 +2528,8 @@ const db=[
         "hex": "#29292f",
         "storage": "49 мм · Чёрный Ocean Band",
         "sim": "",
-        "price": 57500
+        "price": 57500,
+        "galleryKey": "Ocean"
       },
       {
         "id": "apple-watch-ultra-3-3",
@@ -2497,16 +2538,18 @@ const db=[
         "hex": "#29292f",
         "storage": "49 мм · Чёрный Alpine Loop · S",
         "sim": "",
-        "price": 58000
+        "price": 58000,
+        "galleryKey": "Alpine"
       },
       {
         "id": "apple-watch-ultra-3-4",
         "color": "Natural",
         "label": "Натуральный титан",
         "hex": "#a5a09b",
-        "storage": "49 мм · Ocean Band",
+        "storage": "49 мм · Синий Ocean Band",
         "sim": "",
-        "price": 58000
+        "price": 58000,
+        "galleryKey": "BlueOcean"
       }
     ],
     "specs": [

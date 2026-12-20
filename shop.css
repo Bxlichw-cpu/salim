@@ -225,3 +225,41 @@ button[data-a^="fav:"] svg{transform-origin:center}
  :is(button:not(.large),.pill,.cats a,.finderLink,.navlink):not(:disabled):active{transform:scale(.96)}
  dialog[open]::backdrop{animation:appear .2s ease-out}
 }
+
+.cardPay,.copy p small{display:block;font-size:12px;color:var(--muted);font-weight:450;letter-spacing:0;margin-top:4px}
+.copy p small{color:#403859;font-size:13px}
+#suggest .cardPay{font-size:11px;text-align:right}
+.pager{gap:0;left:calc(7% - 8px)}
+.pager button,.pager button.on{width:40px;height:44px}
+.pager button.on:before{width:24px}
+.pager button:not(.on):before{width:8px;height:8px}
+.buyVersion{margin:0 0 7px;font-size:14px;line-height:1.25;font-weight:550;text-align:center;overflow-wrap:anywhere}
+.buy{margin-top:14px}
+.cartChoices{display:grid;gap:10px}
+.cartChoices .pill{font-size:15px;padding:8px 10px}
+.clarify,.upgrade{background:#f3f1ff;color:#452495;padding:12px 15px;border-radius:14px;line-height:1.45;font-size:14px}
+.upgrade{width:100%;margin:6px 0 15px;text-align:left;justify-content:space-between}
+.upgrade small{display:block;font-size:13px;margin-top:3px}
+.upgrade svg{flex:none}
+#budgetError{color:#982a24;margin:12px 0;padding:10px 14px;background:#fff3ef;border-radius:12px;font-size:14px}
+#budget[aria-invalid=true]{border-color:#c33225}
+.config{scroll-margin-top:16px}
+@media(max-width:800px){
+ .pager{left:calc(5% - 8px)}
+ body:has(.buy) footer{padding-bottom:calc(208px + env(safe-area-inset-bottom))}
+ html:has(.buy){scroll-padding-bottom:calc(192px + env(safe-area-inset-bottom))}
+ .buy{margin-top:0;padding-top:7px}
+ .buyVersion{font-size:13px;margin-bottom:6px}
+ .choices button:not(:has(i)){min-height:44px}
+}
+@media(max-width:620px){
+ .copy p{margin:7px 0 10px}
+ .copy p small{font-size:12px;margin-top:2px}
+ .pager{left:calc(6% - 6px);bottom:0}
+ .pager button,.pager button.on{width:36px;height:39px}
+ .pager button:not(.on):before{width:7px;height:7px}
+ .cardPay{font-size:12px}
+ .copy{top:44%}
+ .copy .eyebrow{margin-bottom:6px}
+ .cartChoices .pill{font-size:14px}
+}

@@ -549,3 +549,16 @@ body[data-page=cart]:has(input:focus:not([type=radio],[type=checkbox])) nav{disp
  .branches b{font-size:16px}
  .banner.s1 .art{left:50%}
 }
+
+.moreRows{text-align:center;margin:22px auto 30px;display:grid;gap:8px;max-width:320px}
+.moreRows span,.galleryNote{font-size:13px;color:#565368;line-height:1.38}
+.galleryNote{text-align:center;margin:6px 0 0;min-height:18px}
+.galleryNote+.thumbs{margin-top:10px}
+.quoteModel{display:block;letter-spacing:-.025em;font-size:17px;margin-bottom:6px}
+#tradeForm .two{grid-template-columns:minmax(0,1fr)}
+#tradeForm select{font-size:16px;min-height:46px;width:100%}
+@media(min-width:680px) and (max-width:800px),(min-width:1100px){
+ #tradeForm .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){.branches b small{display:block;max-width:100%;font-size:13px;line-height:1.4}.branches.three a{min-width:0}.branches.three b{min-width:0;flex:1}.branches.three a>span{flex-shrink:0}.branches.three b small{font-size:13px}}
+@media(max-width:360px){.branches b small,.branches.three b small{font-size:12px}.branches.three a>span{width:29%}}

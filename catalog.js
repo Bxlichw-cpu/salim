@@ -1526,7 +1526,7 @@ const db=[
         "id": "iphone-16-0",
         "color": "Teal",
         "label": "Бирюзовый",
-        "hex": "#9999a5",
+        "hex": "#77b6b1",
         "storage": "128 ГБ",
         "sim": "SIM + eSIM",
         "price": 63200
@@ -1544,7 +1544,7 @@ const db=[
         "id": "iphone-16-2",
         "color": "Ultramarine",
         "label": "Ультрамарин",
-        "hex": "#9999a5",
+        "hex": "#8496ee",
         "storage": "128 ГБ",
         "sim": "SIM + eSIM",
         "price": 63500
@@ -2247,7 +2247,7 @@ const db=[
   {
     "slug": "ipad-air",
     "group": "iPad",
-    "name": "iPad Air (M4)",
+    "name": "iPad Air (M4) · размер уточняется",
     "description": "Apple Pencil Pro крепится к боковой грани и заряжается от планшета. Через USB-C можно подключить внешний монитор.",
     "gallery": {
       "Blue": [
@@ -2781,22 +2781,28 @@ const db=[
     "slug": "macbook-air-13-m4",
     "name": "MacBook Air 13″ (M4)",
     "group": "MacBook",
-    "description": "У Air 13 с M4 появилось важное отличие от предыдущего поколения. К нему можно подключить два внешних дисплея до 6K каждый и продолжать пользоваться экраном самого ноутбука. Закрывать крышку для этого больше не нужно.",
+    "description": "К 13-дюймовому Air можно подключить два монитора до 6K каждый. Экран самого ноутбука при этом остаётся включённым.",
     "gallery": {
       "Silver": [
         "mba13-silver-select-202503.jpg",
         "salim-2bdd9b509c509d389a.webp",
-        "salim-d8c41433e678e4cd85.webp"
+        "salim-d8c41433e678e4cd85.webp",
+        "macbook-air-size-unselect-202601-gallery-1.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ],
       "Starlight": [
         "mba13-starlight-select-202503.jpg",
         "salim-92800411c2c5ad898e.webp",
-        "salim-cb052b617a68587bff.webp"
+        "salim-cb052b617a68587bff.webp",
+        "macbook-air-size-unselect-202601-gallery-1.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ],
       "Midnight": [
         "mba13-midnight-select-202503.jpg",
         "salim-323fa7285a7bdb5926.webp",
-        "salim-d9b1d5050b85c06dd3.webp"
+        "salim-d9b1d5050b85c06dd3.webp",
+        "macbook-air-size-unselect-202601-gallery-1.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ]
     },
     "variants": [
@@ -2841,29 +2847,47 @@ const db=[
       [
         "Чип",
         "M4"
+      ],
+      [
+        "Экран",
+        "13,6″ Liquid Retina"
+      ],
+      [
+        "Внешние экраны",
+        "До двух 6K"
       ]
-    ]
+    ],
+    "captions": {
+      "macbook-air-size-unselect-202601-gallery-1.jpg": "Сравнение размеров MacBook Air 13″ и 15″",
+      "macbook-air-size-unselect-202601-gallery-2.jpg": "MacBook Air 13″ и 15″ в профиль"
+    }
   },
   {
     "slug": "macbook-air-15-m4",
     "name": "MacBook Air 15″ (M4)",
     "group": "MacBook",
-    "description": "MacBook Air 15 с M4 поддерживает три одновременно работающих экрана — собственный Liquid Retina и два внешних до 6K. На левую грань выведены два Thunderbolt 4 и отдельный разъём MagSafe 3.",
+    "description": "На левом торце рядом с двумя портами Thunderbolt 4 есть отдельный разъём для зарядки. Пока ноутбук заряжается, оба порта свободны для монитора и внешнего диска.",
     "gallery": {
       "Midnight": [
         "mba15-midnight-select-202503.jpg",
         "salim-98512c4d59c59df87d.webp",
-        "salim-ddf637108ab4f51313.webp"
+        "salim-ddf637108ab4f51313.webp",
+        "macbook-air-size-unselect-202601-gallery-1.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ],
       "Starlight": [
         "mba15-starlight-select-202503.jpg",
         "salim-3278af306099d443c4.webp",
-        "salim-53107023ee4490196c.webp"
+        "salim-53107023ee4490196c.webp",
+        "macbook-air-size-unselect-202601-gallery-1.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ],
       "Sky Blue": [
         "mba15-skyblue-select-202503.jpg",
         "salim-7b9303c6cd39301c6b.webp",
-        "salim-e10268f59d51df0a03.webp"
+        "salim-e10268f59d51df0a03.webp",
+        "macbook-air-size-unselect-202601-gallery-1.jpg",
+        "macbook-air-size-unselect-202601-gallery-2.jpg"
       ]
     },
     "variants": [
@@ -2935,14 +2959,26 @@ const db=[
       [
         "Чип",
         "M4"
+      ],
+      [
+        "Экран",
+        "15,3″ Liquid Retina"
+      ],
+      [
+        "Зарядка",
+        "MagSafe 3"
       ]
-    ]
+    ],
+    "captions": {
+      "macbook-air-size-unselect-202601-gallery-1.jpg": "Сравнение размеров MacBook Air 13″ и 15″",
+      "macbook-air-size-unselect-202601-gallery-2.jpg": "MacBook Air 13″ и 15″ в профиль"
+    }
   },
   {
     "slug": "macbook-air-15-m3",
     "name": "MacBook Air 15″ (M3)",
     "group": "MacBook",
-    "description": "У 15-дюймового Air с M3 появилась возможность подключить два внешних монитора. Второй заработает, когда крышка ноутбука закрыта. С открытой крышкой доступны собственный дисплей и один внешний.",
+    "description": "С открытой крышкой Air на M3 работает с одним внешним монитором. Чтобы подключить второй, закройте крышку и используйте внешнюю клавиатуру и мышь.",
     "gallery": {
       "Silver": [
         "salim-ec89939b3ccf8ae67d.webp",
@@ -2955,7 +2991,8 @@ const db=[
         "salim-f70d947d8499ea78ef.webp",
         "salim-f1f36270292106d19a.webp",
         "salim-f0191183e71f839dc5.webp",
-        "salim-cb9ac56ec8b825768b.webp"
+        "salim-cb9ac56ec8b825768b.webp",
+        "refurb-mba15-m3-starlight-202405_AV3.jpg"
       ]
     },
     "variants": [
@@ -2991,14 +3028,25 @@ const db=[
       [
         "Чип",
         "M3"
+      ],
+      [
+        "Экран",
+        "15,3″ Liquid Retina"
+      ],
+      [
+        "Внешние экраны",
+        "До двух при закрытой крышке"
       ]
-    ]
+    ],
+    "captions": {
+      "refurb-mba15-m3-starlight-202405_AV3.jpg": "Разъёмы MacBook Air"
+    }
   },
   {
     "slug": "macbook-pro-14-m5",
     "name": "MacBook Pro 14″ (M5)",
     "group": "MacBook",
-    "description": "У MacBook Pro 14 с M5 дисплей Liquid Retina XDR с переменной частотой до 120 Гц. Камера Center Stage удерживает лицо в центре кадра, а режим Desk View показывает собеседнику поверхность стола перед клавиатурой.",
+    "description": "Во время видеозвонка камера удерживает лицо в центре кадра. В режиме «Обзор стола» собеседнику можно показать эскиз или документ перед клавиатурой.",
     "gallery": {
       "Black": [
         "salim-dbd54d1e7138127fd0.webp",
@@ -3039,6 +3087,14 @@ const db=[
       [
         "Чип",
         "M5"
+      ],
+      [
+        "Экран",
+        "14,2″ Liquid Retina XDR"
+      ],
+      [
+        "Частота",
+        "До 120 Гц"
       ]
     ]
   },
@@ -3046,17 +3102,21 @@ const db=[
     "slug": "macbook-pro-16-m5-pro",
     "name": "MacBook Pro 16″ (M5 Pro)",
     "group": "MacBook",
-    "description": "У 16-дюймового MacBook Pro на M5 Pro три порта Thunderbolt 5, HDMI и отдельный слот для карт SDXC. Магнитная зарядка MagSafe 3 не занимает ни один из этих разъёмов.",
+    "description": "Для подключения монитора есть HDMI, а для переноса снимков с камеры — слот SDXC. Три порта Thunderbolt 5 позволяют подключить внешние диски и док-станцию.",
     "gallery": {
       "Silver": [
         "salim-fbfef7082723ecfb83.webp",
         "salim-ae3a22aa450bd1682a.webp",
-        "salim-60b60647dd1c8c166a.webp"
+        "salim-60b60647dd1c8c166a.webp",
+        "refurb-mbp16-m5-silver-202606_AV1.jpg",
+        "refurb-mbp16-m5-silver-202606_AV2.jpg"
       ],
       "Black": [
         "salim-518c988507e5153c4f.webp",
         "salim-fa1abe3dcfa13a7c0b.webp",
-        "salim-17eae7a6ad628988a0.webp"
+        "salim-17eae7a6ad628988a0.webp",
+        "refurb-mbp16-m5-spaceblack-202606_AV1.jpg",
+        "refurb-mbp16-m5-spaceblack-202606_AV2.jpg"
       ]
     },
     "variants": [
@@ -3083,24 +3143,42 @@ const db=[
       [
         "Чип",
         "M5 Pro"
+      ],
+      [
+        "Экран",
+        "16,2″ Liquid Retina XDR"
+      ],
+      [
+        "Зарядка",
+        "MagSafe 3"
       ]
-    ]
+    ],
+    "captions": {
+      "refurb-mbp16-m5-silver-202606_AV1.jpg": "Вид сбоку",
+      "refurb-mbp16-m5-silver-202606_AV2.jpg": "Разъёмы на боковых гранях",
+      "refurb-mbp16-m5-spaceblack-202606_AV1.jpg": "Вид сбоку",
+      "refurb-mbp16-m5-spaceblack-202606_AV2.jpg": "Разъёмы на боковых гранях"
+    }
   },
   {
     "slug": "macbook-pro-16-m4-max",
     "name": "MacBook Pro 16″ (M4 Max)",
     "group": "MacBook",
-    "description": "У M4 Max в корпусе 16 дюймов есть две версии. Первая сочетает 14 ядер CPU, 32 графических ядра и 36 ГБ памяти. Во второй их 16 и 40 соответственно, а объём памяти увеличен до 48 ГБ. Обе оснащены SSD на 1 ТБ.",
+    "description": "В обеих расцветках установлены 36 ГБ объединённой памяти и SSD на 1 ТБ. Чип M4 Max оснащён 14-ядерным процессором и 32-ядерной графикой.",
     "gallery": {
       "Black": [
         "mbp16-spaceblack-cto-hero-202410.jpg",
         "salim-1a507f3016d74b3d98.webp",
-        "salim-70730c87253ad556c7.webp"
+        "salim-70730c87253ad556c7.webp",
+        "refurb-mbp16-m4-spaceblack-202502_AV1.jpg",
+        "refurb-mbp16-m4-spaceblack-202502_AV4.jpg"
       ],
       "Silver": [
         "mbp16-silver-cto-hero-202410.jpg",
         "salim-d3867e6e6245684e69.webp",
-        "salim-06fe4dac6b9fc8d099.webp"
+        "salim-06fe4dac6b9fc8d099.webp",
+        "refurb-mbp16-m4-silver-202502_AV1.jpg",
+        "refurb-mbp16-m4-silver-202502_AV4.jpg"
       ]
     },
     "variants": [
@@ -3127,26 +3205,42 @@ const db=[
       [
         "Чип",
         "M4 Max"
+      ],
+      [
+        "Экран",
+        "16,2″ Liquid Retina XDR"
+      ],
+      [
+        "Графика",
+        "32 ядра"
       ]
-    ]
+    ],
+    "captions": {
+      "refurb-mbp16-m4-spaceblack-202502_AV1.jpg": "Вид сбоку",
+      "refurb-mbp16-m4-spaceblack-202502_AV4.jpg": "Верхняя крышка",
+      "refurb-mbp16-m4-silver-202502_AV1.jpg": "Вид сбоку",
+      "refurb-mbp16-m4-silver-202502_AV4.jpg": "Верхняя крышка"
+    }
   },
   {
     "slug": "macbook-pro-14-m3",
     "name": "MacBook Pro 14″ (M3)",
     "group": "MacBook",
-    "description": "У MacBook Pro 14 с базовым чипом M3 такой же дисплей Liquid Retina XDR с ProMotion, как у старших моделей серии. На корпусе два Thunderbolt, HDMI, слот SDXC и магнитная зарядка MagSafe 3.",
+    "description": "Экран с ProMotion подстраивает частоту обновления под содержимое. Для подключения к телевизору или проектору есть полноразмерный HDMI.",
     "gallery": {
       "Grey": [
         "salim-1ecd659446eb19de35.webp",
         "salim-a6cf9e7bc85f518291.webp",
         "salim-ab0f51c7f6168734b0.webp",
-        "salim-605a6749b92d5bd038.webp"
+        "salim-605a6749b92d5bd038.webp",
+        "refurb-mbp14-m3-spacegray-202402_AV2.jpg"
       ],
       "Silver": [
         "salim-19240a4336fd614fce.webp",
         "salim-8f17b55c8879d4a8fb.webp",
         "salim-eb9351444e025818b2.webp",
-        "salim-4932a4ef0a642acaeb.webp"
+        "salim-4932a4ef0a642acaeb.webp",
+        "refurb-mbp14-m3-silver-202402_AV2.jpg"
       ]
     },
     "variants": [
@@ -3173,14 +3267,26 @@ const db=[
       [
         "Чип",
         "M3"
+      ],
+      [
+        "Экран",
+        "14,2″ Liquid Retina XDR"
+      ],
+      [
+        "Порты",
+        "2 × Thunderbolt / USB 4, HDMI, SDXC"
       ]
-    ]
+    ],
+    "captions": {
+      "refurb-mbp14-m3-spacegray-202402_AV2.jpg": "Разъёмы на боковых гранях",
+      "refurb-mbp14-m3-silver-202402_AV2.jpg": "Разъёмы на боковых гранях"
+    }
   },
   {
     "slug": "macbook-pro-14-m2-pro",
     "name": "MacBook Pro 14″ (M2 Pro)",
     "group": "MacBook",
-    "description": "В MacBook Pro 14 на M2 Pro установлен дисплей Liquid Retina XDR с подсветкой mini-LED и частотой до 120 Гц. Рядом с тремя Thunderbolt 4 есть полноразмерный HDMI и слот SDXC. Фотографии с карты камеры можно перенести без переходника.",
+    "description": "Карту памяти SD из фотоаппарата можно вставить прямо в ноутбук. Для внешнего диска и монитора есть три порта Thunderbolt 4 и HDMI.",
     "gallery": {
       "Grey": [
         "salim-e9f09c19835d30215f.webp",
@@ -3221,6 +3327,14 @@ const db=[
       [
         "Чип",
         "M2 Pro"
+      ],
+      [
+        "Экран",
+        "14,2″ Liquid Retina XDR"
+      ],
+      [
+        "Подсветка",
+        "mini-LED"
       ]
     ]
   },
@@ -3228,31 +3342,35 @@ const db=[
     "slug": "macbook-neo-13",
     "name": "MacBook Neo 13″",
     "group": "MacBook",
-    "description": "У MacBook Neo 13-дюймовый экран и алюминиевый корпус в нескольких цветах, включая лимонный Citrus. Внутри установлен чип A18 Pro с пассивным охлаждением. У всех версий 8 ГБ объединённой памяти.",
+    "description": "MacBook Neo работает без вентилятора. В обеих версиях 8 ГБ объединённой памяти, а объём SSD можно выбрать — 256 или 512 ГБ.",
     "gallery": {
       "Silver": [
         "macbook-neo-13-silver-1.22d2e474afe41b2d.webp",
         "dec09-macbook-neo-13-silver-2.f19c91773d1199e8.webp",
         "dec09-macbook-neo-13-silver-3.7afdc465f9833f01.webp",
-        "dec09-macbook-neo-13-silver-4.864e238b4a236638.webp"
+        "dec09-macbook-neo-13-silver-4.864e238b4a236638.webp",
+        "macbook-neo-color-unselect-202603-gallery-1.jpg"
       ],
       "Citrus": [
         "macbook-neo-13-citrus-1.6b553f6d6aae6640.webp",
         "dec09-macbook-neo-13-citrus-2.be488ad0245458df.webp",
         "dec09-macbook-neo-13-citrus-3.d97c407744c55b76.webp",
-        "dec09-macbook-neo-13-citrus-4.d1c460a3543bacc2.webp"
+        "dec09-macbook-neo-13-citrus-4.d1c460a3543bacc2.webp",
+        "macbook-neo-color-unselect-202603-gallery-1.jpg"
       ],
       "Indigo": [
         "macbook-neo-13-indigo-1.d25c1360cb2ded99.webp",
         "dec09-macbook-neo-13-indigo-2.e90657418a504651.webp",
         "dec09-macbook-neo-13-indigo-3.996982e1ba20a89a.webp",
-        "dec09-macbook-neo-13-indigo-4.7a725084315cd4bc.webp"
+        "dec09-macbook-neo-13-indigo-4.7a725084315cd4bc.webp",
+        "macbook-neo-color-unselect-202603-gallery-1.jpg"
       ],
       "Blush": [
         "macbook-neo-13-blush-1.e665e67a6c08411c.webp",
         "dec09-macbook-neo-13-blush-2.ca38252c0abf6708.webp",
         "dec09-macbook-neo-13-blush-3.27aa0c8e45ef174f.webp",
-        "dec09-macbook-neo-13-blush-4.3b90f99b38c79594.webp"
+        "dec09-macbook-neo-13-blush-4.3b90f99b38c79594.webp",
+        "macbook-neo-color-unselect-202603-gallery-1.jpg"
       ]
     },
     "variants": [
@@ -3269,7 +3387,7 @@ const db=[
         "id": "macbook-neo-13-d6",
         "color": "Citrus",
         "label": "Цитрус",
-        "hex": "#9999a5",
+        "hex": "#e5e584",
         "storage": "8 ГБ ОЗУ · 256 ГБ SSD",
         "sim": "",
         "price": 61000
@@ -3278,7 +3396,7 @@ const db=[
         "id": "macbook-neo-13-d5",
         "color": "Indigo",
         "label": "Индиго",
-        "hex": "#9999a5",
+        "hex": "#4d5b75",
         "storage": "8 ГБ ОЗУ · 256 ГБ SSD",
         "sim": "",
         "price": 61500
@@ -3287,7 +3405,7 @@ const db=[
         "id": "macbook-neo-13-d7",
         "color": "Blush",
         "label": "Нежно-розовый",
-        "hex": "#9999a5",
+        "hex": "#e8c8c5",
         "storage": "8 ГБ ОЗУ · 256 ГБ SSD",
         "sim": "",
         "price": 61700
@@ -3296,7 +3414,7 @@ const db=[
         "id": "macbook-neo-13-d1",
         "color": "Citrus",
         "label": "Цитрус",
-        "hex": "#9999a5",
+        "hex": "#e5e584",
         "storage": "8 ГБ ОЗУ · 512 ГБ SSD",
         "sim": "",
         "price": 70000
@@ -3305,7 +3423,7 @@ const db=[
         "id": "macbook-neo-13-d2",
         "color": "Indigo",
         "label": "Индиго",
-        "hex": "#9999a5",
+        "hex": "#4d5b75",
         "storage": "8 ГБ ОЗУ · 512 ГБ SSD",
         "sim": "",
         "price": 70000
@@ -3323,34 +3441,56 @@ const db=[
         "id": "macbook-neo-13-d4",
         "color": "Blush",
         "label": "Нежно-розовый",
-        "hex": "#9999a5",
+        "hex": "#e8c8c5",
         "storage": "8 ГБ ОЗУ · 512 ГБ SSD",
         "sim": "",
         "price": 72500
       }
     ],
-    "specs": []
+    "specs": [
+      [
+        "Чип",
+        "A18 Pro"
+      ],
+      [
+        "Экран",
+        "13″"
+      ],
+      [
+        "Корпус",
+        "Алюминий"
+      ]
+    ],
+    "captions": {
+      "macbook-neo-color-unselect-202603-gallery-1.jpg": "Все четыре цвета MacBook Neo"
+    }
   },
   {
     "slug": "ipad-air-11",
-    "name": "iPad Air 11″",
+    "name": "iPad Air 11″ (M4)",
     "group": "iPad",
-    "description": "У 11-дюймового Air экран Liquid Retina с антибликовым покрытием. Цветовая температура меняется вместе с освещением благодаря True Tone. У фронтальной камеры широкий угол обзора, а объектив находится посередине длинной стороны.",
+    "description": "Антибликовое покрытие помогает читать у окна. Фронтальная камера расположена посередине длинной грани, прямо над экраном в горизонтальном положении.",
     "gallery": {
       "Blue": [
         "salim-50591f200627647433.webp",
         "salim-887886addc496320b5.webp",
-        "salim-079646844108bb3b4c.webp"
+        "salim-079646844108bb3b4c.webp",
+        "ipad-air-model-unselect-gallery-3-202405.jpg",
+        "ipad-air-finish-unselect-gallery-2-202405.jpg"
       ],
       "Starlight": [
         "salim-channel-ipad-air-11-starlight-1.bb88b6a983909207.webp",
         "salim-channel-ipad-air-11-starlight-2.e07d4d424d5a0468.webp",
-        "salim-channel-ipad-air-11-starlight-3.4140b8e5cd3fe935.webp"
+        "salim-channel-ipad-air-11-starlight-3.4140b8e5cd3fe935.webp",
+        "ipad-air-model-unselect-gallery-3-202405.jpg",
+        "ipad-air-finish-unselect-gallery-2-202405.jpg"
       ],
       "Purple": [
         "salim-63fc3ee5bc2b85c3c0.webp",
         "salim-6cd3b7e64a8204aa13.webp",
-        "salim-3db56afe3bc96724a0.webp"
+        "salim-3db56afe3bc96724a0.webp",
+        "ipad-air-model-unselect-gallery-3-202405.jpg",
+        "ipad-air-finish-unselect-gallery-2-202405.jpg"
       ]
     },
     "variants": [
@@ -3404,29 +3544,47 @@ const db=[
       [
         "Чип",
         "M4"
+      ],
+      [
+        "Экран",
+        "11″ Liquid Retina"
+      ],
+      [
+        "Цветопередача",
+        "True Tone"
       ]
-    ]
+    ],
+    "captions": {
+      "ipad-air-model-unselect-gallery-3-202405.jpg": "Сравнение размеров iPad Air 11″ и 13″",
+      "ipad-air-finish-unselect-gallery-2-202405.jpg": "Цвета корпуса iPad Air"
+    }
   },
   {
     "slug": "ipad-air-13",
-    "name": "iPad Air 13″",
+    "name": "iPad Air 13″ (M4)",
     "group": "iPad",
-    "description": "У большого iPad Air почти квадратная по сравнению с ноутбуком рабочая область с пропорциями 4:3. При повороте в портретную ориентацию на 13-дюймовый экран помещается целый журнальный лист с полями и иллюстрациями.",
+    "description": "На 13-дюймовом экране можно открыть рядом два документа. Например, сверять договор с таблицей, не переключаясь между окнами.",
     "gallery": {
       "Starlight": [
         "salim-3976f905d23037339f.webp",
         "salim-035122e484908ff885.webp",
-        "salim-e6c537cfb7d02a5dfe.webp"
+        "salim-e6c537cfb7d02a5dfe.webp",
+        "ipad-air-model-unselect-gallery-3-202405.jpg",
+        "ipad-air-finish-unselect-gallery-2-202405.jpg"
       ],
       "Purple": [
         "salim-f08eb8146c9bc2018e.webp",
         "salim-036fb2c153b9423634.webp",
-        "salim-ca6f49be200d4e0995.webp"
+        "salim-ca6f49be200d4e0995.webp",
+        "ipad-air-model-unselect-gallery-3-202405.jpg",
+        "ipad-air-finish-unselect-gallery-2-202405.jpg"
       ],
       "Blue": [
         "salim-cbd09e008ab187d4bf.webp",
         "salim-fcadb97f76ee2ca8c6.webp",
-        "salim-1eb3e0925a8bf584fc.webp"
+        "salim-1eb3e0925a8bf584fc.webp",
+        "ipad-air-model-unselect-gallery-3-202405.jpg",
+        "ipad-air-finish-unselect-gallery-2-202405.jpg"
       ]
     },
     "variants": [
@@ -3480,24 +3638,40 @@ const db=[
       [
         "Чип",
         "M4"
+      ],
+      [
+        "Экран",
+        "13″ Liquid Retina"
+      ],
+      [
+        "Пропорции",
+        "4:3"
       ]
-    ]
+    ],
+    "captions": {
+      "ipad-air-model-unselect-gallery-3-202405.jpg": "Сравнение размеров iPad Air 11″ и 13″",
+      "ipad-air-finish-unselect-gallery-2-202405.jpg": "Цвета корпуса iPad Air"
+    }
   },
   {
     "slug": "ipad-pro",
     "name": "iPad Pro 11″ (M5)",
     "group": "iPad",
-    "description": "У iPad Pro 11 с M5 дисплей Tandem OLED и адаптивная частота от 10 до 120 Гц. На нём можно работать с HDR-видео, а для проверки цвета доступен эталонный режим с фиксированными параметрами отображения.",
+    "description": "Для проверки цвета при монтаже HDR-видео включите эталонный режим. Он фиксирует параметры экрана, чтобы окружающее освещение не влияло на изображение.",
     "gallery": {
       "Silver": [
         "salim-a235651917c535fdf8.webp",
         "salim-aebdf49ad6415f63db.webp",
-        "salim-2bce2fe31c955ffd67.webp"
+        "salim-2bce2fe31c955ffd67.webp",
+        "ipad-pro-model-select-gallery-1-202405.jpg",
+        "ipad-pro-model-select-gallery-2-202405.jpg"
       ],
       "Space Black": [
         "ipad-pro-space-black-1.96c692df13d97850.webp",
         "dec09-ipad-pro-space-black-2.f11465808a713117.webp",
-        "salim-0a72b8df4abd427e52.webp"
+        "salim-0a72b8df4abd427e52.webp",
+        "ipad-pro-model-select-gallery-1-202405.jpg",
+        "ipad-pro-model-select-gallery-2-202405.jpg"
       ]
     },
     "variants": [
@@ -3551,24 +3725,40 @@ const db=[
       [
         "Чип",
         "M5"
+      ],
+      [
+        "Экран",
+        "11″ Tandem OLED"
+      ],
+      [
+        "Частота",
+        "10–120 Гц"
       ]
-    ]
+    ],
+    "captions": {
+      "ipad-pro-model-select-gallery-1-202405.jpg": "Сравнение размеров iPad Pro 11″ и 13″",
+      "ipad-pro-model-select-gallery-2-202405.jpg": "Разница в ширине и высоте корпусов iPad Pro"
+    }
   },
   {
     "slug": "ipad-pro-13-m5",
-    "name": "iPad Pro 13 M5",
+    "name": "iPad Pro 13″ (M5)",
     "group": "iPad",
-    "description": "У 13-дюймового Pro с M5 объём накопителя связан с конфигурацией чипа. Версии на 256 и 512 ГБ получили 9-ядерный CPU и 12 ГБ объединённой памяти, а на 1 и 2 ТБ — 10-ядерный CPU и 16 ГБ.",
+    "description": "От объёма накопителя зависит и память. В версии на 256 ГБ установлено 12 ГБ объединённой памяти, а в моделях на 1 и 2 ТБ — 16 ГБ.",
     "gallery": {
       "Silver": [
         "salim-248322176a627a4e72.webp",
         "salim-496af93164de12a4bb.webp",
-        "salim-8839a94ef800c50f5a.webp"
+        "salim-8839a94ef800c50f5a.webp",
+        "ipad-pro-model-select-gallery-1-202405.jpg",
+        "ipad-pro-model-select-gallery-2-202405.jpg"
       ],
       "Space Black": [
         "salim-8f38a891e81770b495.webp",
         "salim-5ad1fef3cc98fc424c.webp",
-        "salim-41439de54fcca0a2ef.webp"
+        "salim-41439de54fcca0a2ef.webp",
+        "ipad-pro-model-select-gallery-1-202405.jpg",
+        "ipad-pro-model-select-gallery-2-202405.jpg"
       ]
     },
     "variants": [
@@ -3622,29 +3812,47 @@ const db=[
       [
         "Чип",
         "M5"
+      ],
+      [
+        "Экран",
+        "13″ Tandem OLED"
+      ],
+      [
+        "Частота",
+        "10–120 Гц"
       ]
-    ]
+    ],
+    "captions": {
+      "ipad-pro-model-select-gallery-1-202405.jpg": "Сравнение размеров iPad Pro 11″ и 13″",
+      "ipad-pro-model-select-gallery-2-202405.jpg": "Разница в ширине и высоте корпусов iPad Pro"
+    }
   },
   {
     "slug": "ipad-a16",
     "name": "iPad (A16)",
     "group": "iPad",
-    "description": "У базового iPad с A16 экран Liquid Retina на 11 дюймов, а фронтальная камера расположена на длинной грани. В горизонтальном положении объектив оказывается ровно посередине над экраном. Во время видеозвонка функция «В центре внимания» удерживает человека в кадре.",
+    "description": "Поставьте iPad горизонтально для видеозвонка. Камера окажется по центру над экраном, а функция «В центре внимания» удержит вас в кадре при движении.",
     "gallery": {
       "Pink": [
         "salim-0864f5158664f311dc.webp",
         "salim-838e7596a628318ab6.webp",
-        "salim-a6b576be5990feadae.webp"
+        "salim-a6b576be5990feadae.webp",
+        "ipad-model-unselect-gallery-1-202503.jpg",
+        "ipad-model-unselect-gallery-2-202503.jpg"
       ],
       "Silver": [
         "ipad-a16-silver-1.140acb81bc4b8639.webp",
         "dec09-ipad-a16-silver-2.bd9c0afa46a61f75.webp",
-        "salim-5f0748fe3eac1e5aab.webp"
+        "salim-5f0748fe3eac1e5aab.webp",
+        "ipad-model-unselect-gallery-1-202503.jpg",
+        "ipad-model-unselect-gallery-2-202503.jpg"
       ],
       "Blue": [
         "ipad-a16-blue-1.622fafbace4f2737.webp",
         "dec09-ipad-a16-blue-2.e8bbed92c49228b1.webp",
-        "salim-a186378cdcdf2115a9.webp"
+        "salim-a186378cdcdf2115a9.webp",
+        "ipad-model-unselect-gallery-1-202503.jpg",
+        "ipad-model-unselect-gallery-2-202503.jpg"
       ]
     },
     "variants": [
@@ -3698,20 +3906,33 @@ const db=[
       [
         "Чип",
         "A16"
+      ],
+      [
+        "Экран",
+        "11″ Liquid Retina"
+      ],
+      [
+        "Фронтальная камера",
+        "12 Мп"
       ]
-    ]
+    ],
+    "captions": {
+      "ipad-model-unselect-gallery-1-202503.jpg": "Цвета корпуса iPad",
+      "ipad-model-unselect-gallery-2-202503.jpg": "Камера и задняя панель в разных цветах"
+    }
   },
   {
     "slug": "airpods-4-anc",
     "name": "AirPods 4 ANC",
     "group": "AirPods",
-    "description": "AirPods 4 ANC сохраняют открытую посадку обычных «четвёрок». Внешние микрофоны улавливают шум, а чип H2 создаёт звуковую волну в противофазе. В адаптивном режиме степень шумоподавления меняется вместе с обстановкой.",
+    "description": "Эти вкладыши приглушают окружающий шум без силиконовых насадок. В адаптивном режиме наушники сами меняют силу шумоподавления в зависимости от обстановки.",
     "gallery": {
       "": [
         "revision-airpods-4-anc-standard-2.5cdd96dc34922827.webp",
         "dec09-airpods-4-anc-standard-3.1988af70e2bb3cc6.webp",
         "salim-1752629e16a9eb034f.webp",
-        "salim-28c9e3dd6338d6b01e.webp"
+        "salim-28c9e3dd6338d6b01e.webp",
+        "airpods-4-white-commons-case-angle.c2880c5451cff1bb.webp"
       ]
     },
     "variants": [
@@ -3725,13 +3946,29 @@ const db=[
         "price": 11300
       }
     ],
-    "specs": []
+    "specs": [
+      [
+        "Чип",
+        "H2"
+      ],
+      [
+        "Посадка",
+        "Открытая"
+      ],
+      [
+        "Шумоподавление",
+        "Активное"
+      ]
+    ],
+    "captions": {
+      "airpods-4-white-commons-case-angle.c2880c5451cff1bb.webp": "Для сравнения — футляр AirPods 4 без шумоподавления"
+    }
   },
   {
     "slug": "airpods-pro-2-usb-c",
     "name": "AirPods Pro 2 (USB-C)",
     "group": "AirPods",
-    "description": "У AirPods Pro 2 звук и шумоподавление подстраиваются под посадку каждого наушника. Направленный внутрь микрофон измеряет звук в слуховом канале, а адаптивный эквалайзер корректирует низкие и средние частоты.",
+    "description": "Силиконовые насадки помогают изолировать внешние звуки. Проверить, насколько плотно они сидят, можно в настройках AirPods на iPhone.",
     "gallery": {
       "": [
         "shop-airpods-pro-2-usb-c-standard-2.5f9eba88438f2d53.webp",
@@ -3752,23 +3989,40 @@ const db=[
         "price": 20500
       }
     ],
-    "specs": []
+    "specs": [
+      [
+        "Чип",
+        "H2"
+      ],
+      [
+        "Шумоподавление",
+        "Активное"
+      ],
+      [
+        "Зарядка футляра",
+        "USB-C, MagSafe"
+      ]
+    ]
   },
   {
     "slug": "airpods-max-usb-c",
     "name": "AirPods Max (USB‑C, 2024)",
     "group": "AirPods",
-    "description": "Выпуск 2024 года легко отличить от первых AirPods Max по порту USB-C. После обновления прошивки по этому же разъёму передаётся аудио без потерь до 24 бит / 48 кГц с совместимого устройства. По Bluetooth музыка передаётся со сжатием.",
+    "description": "Через USB-C можно слушать музыку без потерь на совместимом устройстве с актуальной прошивкой наушников. По Bluetooth звук передаётся со сжатием.",
     "gallery": {
       "Purple": [
         "salim-channel-airpods-max-usb-c-purple-1.7b2fcc1d4656cf47.webp",
         "salim-bdfa31b0e8fe4ffc0f.webp",
-        "salim-e6428178175e369b34.webp"
+        "salim-e6428178175e369b34.webp",
+        "airpods-max-select-202409-purple.jpg",
+        "salim-c57cc57dd0a10e5759.webp"
       ],
       "Orange": [
         "salim-channel-airpods-max-usb-c-orange-1.d2fbe6bb451e60ed.webp",
         "salim-c57cc57dd0a10e5759.webp",
-        "salim-91b86a7ca9b795a4c1.webp"
+        "salim-91b86a7ca9b795a4c1.webp",
+        "airpods-max-select-202409-orange.jpg",
+        "salim-bdfa31b0e8fe4ffc0f.webp"
       ]
     },
     "variants": [
@@ -3776,7 +4030,7 @@ const db=[
         "id": "airpods-max-usb-c-d0",
         "color": "Purple",
         "label": "Фиолетовый",
-        "hex": "#9999a5",
+        "hex": "#b6abc9",
         "storage": "",
         "sim": "",
         "price": 36700
@@ -3785,29 +4039,52 @@ const db=[
         "id": "airpods-max-usb-c-d1",
         "color": "Orange",
         "label": "Оранжевый",
-        "hex": "#9999a5",
+        "hex": "#f69f71",
         "storage": "",
         "sim": "",
         "price": 37700
       }
     ],
-    "specs": []
+    "specs": [
+      [
+        "Посадка",
+        "Полноразмерные"
+      ],
+      [
+        "Аудио по USB-C",
+        "До 24 бит / 48 кГц"
+      ],
+      [
+        "Выпуск",
+        "2024"
+      ]
+    ],
+    "captions": {
+      "airpods-max-select-202409-purple.jpg": "Вид спереди и сбоку",
+      "salim-c57cc57dd0a10e5759.webp": "Для сравнения — оранжевые AirPods Max",
+      "airpods-max-select-202409-orange.jpg": "Вид спереди и сбоку",
+      "salim-bdfa31b0e8fe4ffc0f.webp": "Для сравнения — фиолетовые AirPods Max"
+    }
   },
   {
     "slug": "apple-watch-se-3",
     "name": "Apple Watch SE 3",
     "group": "Watch",
-    "description": "В SE 3 впервые для серии SE появился постоянно включённый дисплей. Когда рука опущена, экран приглушает яркость, но время остаётся видно. Чип S10 распознаёт двойное касание пальцев и поворот запястья.",
+    "description": "Время видно даже с опущенной рукой. Чтобы ответить на звонок, дважды коснитесь большим пальцем указательного на руке с часами.",
     "gallery": {
       "Starlight": [
         "dec09-apple-watch-se-3-starlight-1.45ffd55220171ebc.webp",
         "dec09-apple-watch-se-3-starlight-2.de0d45dfca0b910b.webp",
-        "dec09-apple-watch-se-3-starlight-3.9b7882d7e7bcc26d.webp"
+        "dec09-apple-watch-se-3-starlight-3.9b7882d7e7bcc26d.webp",
+        "se-case-unselect-gallery-1-202609.jpg",
+        "se-case-unselect-gallery-3-202609.jpg"
       ],
       "Midnight": [
         "revision-apple-watch-se-3.bc298113c0a42959.webp",
         "dec09-apple-watch-se-3-midnight-3.01390f8f23ce0bb9.webp",
-        "dec09-apple-watch-se-3-midnight-4.0a2b09786ce3f8bb.webp"
+        "dec09-apple-watch-se-3-midnight-4.0a2b09786ce3f8bb.webp",
+        "se-case-unselect-gallery-1-202609.jpg",
+        "se-case-unselect-gallery-2-202609.jpg"
       ]
     },
     "variants": [
@@ -3866,33 +4143,59 @@ const db=[
         "price": 25700
       }
     ],
-    "specs": []
+    "specs": [
+      [
+        "Чип",
+        "S10"
+      ],
+      [
+        "Корпус",
+        "40 или 44 мм"
+      ],
+      [
+        "Экран",
+        "Всегда включён"
+      ]
+    ],
+    "captions": {
+      "se-case-unselect-gallery-1-202609.jpg": "Цвета корпуса SE 3 и примеры ремешков",
+      "se-case-unselect-gallery-3-202609.jpg": "Корпус SE 3 крупным планом · пример ремешка",
+      "se-case-unselect-gallery-2-202609.jpg": "Корпус SE 3 крупным планом · пример ремешка"
+    }
   },
   {
     "slug": "apple-watch-series-12",
     "name": "Apple Watch Series 12",
     "group": "Watch",
-    "description": "В Series 12 установлен чип S11. На постоянно включённом дисплее остаются видны время, уведомления и данные активной тренировки. Коронка Digital Crown прокручивает списки и меняет масштаб карты.",
+    "description": "Во время тренировки время и показатели остаются на экране, даже когда запястье опущено. Масштаб карты можно менять колёсиком Digital Crown.",
     "gallery": {
       "Bronze": [
         "revision-apple-watch-series-12.9b7dd65a89bdd269.webp",
         "dec09-apple-watch-series-12-bronze-2.e2dda7fed338e374.webp",
-        "dec09-apple-watch-series-12-bronze-3.42b510971de2f55e.webp"
+        "dec09-apple-watch-series-12-bronze-3.42b510971de2f55e.webp",
+        "s12-case-unselect-gallery-1-202609.jpg",
+        "s12-case-unselect-gallery-2-202609.jpg"
       ],
       "Space Gray": [
         "dec09-apple-watch-series-12-space-gray-1.ca9daf48c99a4c85.webp",
         "dec09-apple-watch-series-12-space-gray-2.edf1487f8284c0ee.webp",
-        "dec09-apple-watch-series-12-space-gray-3.3c2e47beb270243c.webp"
+        "dec09-apple-watch-series-12-space-gray-3.3c2e47beb270243c.webp",
+        "s12-case-unselect-gallery-1-202609.jpg",
+        "s12-case-unselect-gallery-3-202609.jpg"
       ],
       "Gold": [
         "dec09-apple-watch-series-12-gold-1.7106ef35456c4ea0.webp",
         "dec09-apple-watch-series-12-gold-2.e120761fae89669e.webp",
-        "dec09-apple-watch-series-12-gold-3.ad26725f4b18e6d9.webp"
+        "dec09-apple-watch-series-12-gold-3.ad26725f4b18e6d9.webp",
+        "s12-case-unselect-gallery-1-202609.jpg",
+        "s12-case-unselect-gallery-4-202609.jpg"
       ],
       "Black": [
         "dec09-apple-watch-series-12-black-1.acdf87988e5ee832.webp",
         "dec09-apple-watch-series-12-black-2.1cc0c1758a8cca49.webp",
-        "dec09-apple-watch-series-12-black-3.121893e4f7015f2a.webp"
+        "dec09-apple-watch-series-12-black-3.121893e4f7015f2a.webp",
+        "s12-case-unselect-gallery-1-202609.jpg",
+        "s12-case-unselect-gallery-3-202609.jpg"
       ]
     },
     "variants": [
@@ -3942,6 +4245,25 @@ const db=[
         "price": 37500
       }
     ],
-    "specs": []
+    "specs": [
+      [
+        "Чип",
+        "S11"
+      ],
+      [
+        "Корпус",
+        "42 или 46 мм"
+      ],
+      [
+        "Ремешок",
+        "S/M или M/L"
+      ]
+    ],
+    "captions": {
+      "s12-case-unselect-gallery-1-202609.jpg": "Варианты оформления Series 12",
+      "s12-case-unselect-gallery-2-202609.jpg": "Отделка корпуса Series 12 · пример",
+      "s12-case-unselect-gallery-3-202609.jpg": "Отделка корпуса Series 12 · пример",
+      "s12-case-unselect-gallery-4-202609.jpg": "Отделка корпуса Series 12 · пример"
+    }
   }
 ];

@@ -30,7 +30,12 @@ const load=()=>{try{return JSON.parse(localStorage.getItem(keyName))||{}}catch{r
 const demo=new URLSearchParams(location.search).get('demo')==='1'
 const keyName=demo?'salim.sandbox6':'salim.showcase1'
 let {favs=[],cart={},prices={},mode:storedMode=0,trade=false,delivery=0,leads=[]}=load()
-if(!demo)prices={}
+// Saved baskets can outlive an older catalog in an embedded browser.
+if(!Array.isArray(favs))favs=[]
+cart=Object.fromEntries(Object.entries(cart||{}).filter(([id,n])=>find(id)&&Number.isSafeInteger(n)&&n>0))
+if(![0,1,2].includes(delivery))delivery=0
+if(storedMode!==1)storedMode=0
+if(!demo||!prices||typeof prices!=='object')prices={}
 const demoHref='?demo=1#manage'
 const exitHref=location.pathname+'#home'
 let mode=storedMode
@@ -61,7 +66,7 @@ function header(){
  <form id="search" role="search">${I('search')}<input id="query" type="search" enterkeyhint="search" aria-controls="suggest" autocomplete="off" aria-label="Поиск" placeholder="Поиск по каталогу" value="${E(term)}"><div id="suggest" role="group" aria-label="Подсказки поиска"></div></form>
  <div class="desk row">${heart}${bag}</div><div class="mobile"><button class="town" data-a="pickup">${I('pin')}<span>Москва<small>Горбушка</small></span></button><a class="ib call" aria-label="Позвонить Салиму" href="tel:+79800901623">${I('phone')}</a>${icon('menu','menu','Меню','mobileMenu')}</div></div>`
  $('nav').innerHTML=link('home','home','Главная')+link('catalog','grid','Каталог')+heart+bag+link('support','msg','Связь')
- $('footer').innerHTML=`<div class="row">${logo}<div class="fill"></div><button data-a="delivery">Доставка и оплата</button><button data-a="contacts">Контакты</button></div><p>Цены для демонстрации. Уточните стоимость и наличие перед покупкой.</p><a class="managerLink" href="${demoHref}">Демо управления</a>`
+ $('footer').innerHTML=`<div class="row">${logo}<div class="fill"></div><button data-a="delivery">Доставка и оплата</button><button data-a="contacts">Контакты</button></div><p>Демоверсия магазина. Цену и наличие уточняйте у Салима.</p><a class="managerLink" href="${demoHref}">Демо управления</a>`
 }
 function heart(p,v){
  const liked=favs.includes(v.id)
@@ -113,7 +118,7 @@ const sameVersion=(x,v)=>['storage','sim','ram','ssd','kit'].every(k=>x[k]===v[k
 function saving(p,v,quick=false){
  const alt=p.variants.filter(x=>x.color!==v.color&&sameVersion(x,v)&&pay(x)<pay(v)).sort((a,b)=>pay(a)-pay(b))[0]
  if(!alt)return ''
- const info=`<span><b>Выгодный цвет · −${money(pay(v)-pay(alt))}</b><small>${E(alt.label)} за ${money(pay(alt))}. ${p.group==='iPhone'?'Память и SIM те же.':'Та же комплектация.'}</small></span>`
+ const info=`<span><b>${E(alt.label)} · дешевле на ${money(pay(v)-pay(alt))}</b><small>${money(pay(alt))} · ${p.group==='iPhone'?'Память и SIM те же.':'Та же комплектация.'}</small></span>`
  return btn((quick?'quick:':'deal:')+alt.id,swatch(alt)+info+I('right'),'Выбрать '+alt.label+', дешевле на '+money(pay(v)-pay(alt)),'colorDeal')
 }
 function quickSheet(id,editing=dlg.open?$('.quickSheet')?.dataset.original||'':''){
@@ -339,7 +344,7 @@ function cover(){
  const [slug,...finishes]=covers[slide],p=product(slug)
  const phones=finishes.map(c=>p.variants.find(v=>v.color===c))
  const v=phones[0],target=linkP(p,v)
- const image=(x,i)=>`<div class="phoneBack back${i}">${img(p,x,slide===0?1:2).replace('<img ','<img fetchpriority="high" ')}</div>`
+ const image=(x,i)=>`<div class="phoneBack back${i}">${img(p,x,slide===0?1:2).replace('<img ',i===2?'<img loading="lazy" fetchpriority="low" ':'<img fetchpriority="high" ')}</div>`
  const title='iPhone <span>'+E(p.name.slice(7))+'</span>'
  return `<div class="cover cover${slide}">
  <svg class="foil" aria-hidden="true" viewBox="0 0 1000 450" preserveAspectRatio="none" stroke="none">
@@ -488,7 +493,7 @@ function recommend(){
   const action=selected?btn('pin:','Убрать из сравнения','Убрать из сравнения','pinned'):pinned?`<a class="pair" href="#compare/${pinned.v.id}/${v.id}">Сравнить с ${E(pinned.p.name)}</a>`:btn('pin:'+v.id,'Сравнить','Сравнить '+p.name,'pair')
   return `<section class="offer"><a href="${linkP(p,v)}">${img(p,v)}<span><b>${E(p.name)}</b><span class="variant">${E(desc(v))}</span><strong>${money(pay(v))}</strong></span>${I('right')}</a>${action}</section>`
  }).join('')
- const more=all.length&&limit&&!ok.length?`<p>Самый доступный вариант — ${E(all[0].p.name)} за ${money(pay(all[0].v))}. До него не хватает ${money(pay(all[0].v)-limit)}.</p><button class="pill" data-a="nolimit">Убрать лимит</button>`:''
+ const more=all.length&&limit&&!ok.length?`<p>Самый доступный вариант — ${E(all[0].p.name)} за ${money(pay(all[0].v))}. Это на ${money(pay(all[0].v)-limit)} выше бюджета.</p><button class="pill" data-a="nolimit">Убрать лимит</button>`:''
  return `<div class="matchnote">${ok.length?(ok.length===1?'Подходит 1 модель.':`Подходят ${ok.length} ${ok.length<5?'модели':'моделей'}.`)+(ok.length===1?' Показана самая доступная версия.':' Показана самая доступная версия каждой модели.'):'Нет подходящих моделей. Измените условия подбора.'}</div>
  ${pinned?`<div class="pinInfo"><span>Сравниваем с <b>${E(pinned.p.name)}</b> · ${E(desc(pinned.v))}</span>${icon('pin:','close','Убрать из сравнения')}</div>`:''}
  ${more}<div class="offerRows">${rows}</div>`
@@ -540,19 +545,27 @@ function upgrade(p,v){
  const better=p.variants.filter(x=>x.color===v.color&&x.sim===v.sim&&asGB(x.storage)>asGB(v.storage)&&pay(x)<pay(v))
  if(!better.length)return ''
  const alt=cheapest({variants:better})
- return `<button class="upgrade" data-a="choose:${alt.id}"><span><b>По прайсу ${E(alt.storage)} дешевле на ${money(pay(v)-pay(alt))}</b><small>Цвет и тип SIM совпадают · ${money(pay(alt))}</small></span>${I('right')}</button>`
+ return `<button class="upgrade" data-a="choose:${alt.id}"><span><b>${E(alt.storage)} дешевле на ${money(pay(v)-pay(alt))}</b><small>Цвет и тип SIM совпадают · ${money(pay(alt))}</small></span>${I('right')}</button>`
 }
 function priceGuide(p,v){
  const related=p.variants.filter(x=>x.storage===v.storage&&x.id!==v.id).sort((a,b)=>pay(a)-pay(b))
  if(!related.length)return ''
  return `<details class="priceGuide"><summary>Цены по цветам и SIM · ${E(v.storage)}</summary>
- <p>Разница с выбранной версией</p>${related.map(x=>btn('choose:'+x.id,`${swatch(x)}<span>${E(x.label)}<small>${E(x.sim)}</small></span><b>${money(pay(x))}<small>${diffMoney(pay(x)-pay(v))}</small></b>`,desc(x)+' '+money(pay(x)),'alternative')).join('')}</details>`
+ <p>Цены и разница с выбранным вариантом</p>${related.map(x=>btn('choose:'+x.id,`${swatch(x)}<span>${E(x.label)}<small>${E(x.sim)}</small></span><b>${money(pay(x))}<small>${diffMoney(pay(x)-pay(v))}</small></b>`,desc(x)+' '+money(pay(x)),'alternative')).join('')}</details>`
+}
+function selectForCopy(textarea){
+ textarea.focus({preventScroll:true})
+ textarea.select()
+ textarea.setSelectionRange(0,textarea.value.length)
 }
 async function shareLink(){
  if(location.protocol==='file:'){modal('Ссылка на витрину','<p>Поделиться комплектацией можно в онлайн-версии магазина.</p>');return}
  const url=publishedURL(page()==='item'?linkP(current,variant):location.hash)
  try{await navigator.clipboard.writeText(url);notify('Ссылка скопирована')}
- catch{modal('Ссылка',`<textarea readonly rows="4">${E(url)}</textarea>`);$('textarea').select()}
+ catch{
+  modal('Ссылка на товар',`<p class="note">Нажмите и удерживайте ссылку, чтобы скопировать её.</p><textarea aria-label="Ссылка на товар" readonly rows="4">${E(url)}</textarea>`)
+  selectForCopy($('dialog textarea'))
+ }
 }
 
 
@@ -599,7 +612,10 @@ function newMatches(q){
  })
 }
 function returnLink(title,url){
- return history.state?.origin?`<a class="back" data-a="return" href="${E(history.state.origin)}">К результатам</a>`:back(title,url)
+ const origin=history.state?.origin
+ if(!origin)return back(title,url)
+ const label={'#home':'На главную','#favorites':'В избранное','#cart':'К корзине','#bundle':'К комплекту','#pick':'К подбору'}[origin]||'К результатам'
+ return `<a class="back" data-a="return" href="${E(origin)}">${label}</a>`
 }
 const back=(title,url='home')=>`<a class="back" href="#${url}">${title}</a>`
 const empty=t=>`<section class="empty"><h2>${t}</h2><a href="#catalog" class="pill">В каталог</a></section>`
@@ -622,7 +638,7 @@ function detail(p,v){
  <div class="thumbs">${pics.map((_,i)=>btn('photo:'+i,img(p,v,i),'Фото '+(i+1),i===photo?'sel':'')).join('')}</div></section>
  <section class="config"><h2>${E(p.name)}</h2><div class="price"><strong>${money(pay(v))}</strong><span>${mode?'картой (+15%)':'наличными'}</span></div>
  <div class="secondPrice">${money(cost(v,1-mode))} ${mode?'наличными':'картой (+15%)'}</div>${appraisal(pay(v))}
- ${p.slug==='ipad-air'?'<p class="clarify">В прайсе нет диагонали. В заявку добавим вопрос Салиму о размере экрана — 11″ или 13″.</p>':''}
+ ${p.slug==='ipad-air'?'<p class="clarify">Размер экрана уточним у Салима при заказе — 11″ или 13″.</p>':''}
  <button class="pickupInline" data-a="pickup">${I('pin')}Самовывоз · Горбушкин двор ${I('right')}</button>
  ${options('color','Цвет',values('color'))}
  ${v.ram?options('ram','Оперативная память',values('ram').sort((a,b)=>parseInt(a)-parseInt(b)))+
@@ -631,7 +647,7 @@ function detail(p,v){
  (v.kit==='Версия RU'?'<p class="note">Уточните раскладку клавиатуры и комплект у Салима.</p>':v.kit==='Стандартная'?'<p class="note">Мощность адаптера уточним перед заказом.</p>':'<p class="note">Адаптер питания · 70 Вт</p>'):options('storage',storageTitle,storage)}
 
 ${options('sim','Связь',values('sim').sort().reverse())}
- ${v.sim?`<p class="note">${v.sim==='eSIM'?'eSIM — цифровая SIM-карта. У этой версии нет слота для пластиковой карты.':'Один слот для физической nano-SIM и поддержка цифровой eSIM.'}</p>`:''}
+ ${v.sim?`<p class="note">${v.sim==='eSIM'?'eSIM — цифровая SIM-карта. У этой версии нет слота для пластиковой карты.':'Можно использовать обычную nano-SIM и цифровую eSIM.'}</p>`:''}
  ${saving(p,v)}${p.group==='iPhone'?upgrade(p,v)+priceGuide(p,v):''}
  <button class="trade" data-a="trade">${I('swap')}<span><b>Trade-In</b>${trade?'Проверить данные для обмена':'Оценить мой iPhone'}</span></button>
  ${payments()}<div class="buy">${desc(v)?`<div class="buyVersion" aria-live="polite">${E(desc(v))}</div>`:''}<button class="pill" data-a="add">${cart[v.id]?'К корзине':'В корзину'} <span>${money(pay(v))}</span></button></div>
@@ -656,7 +672,7 @@ function showSlide(index){
 function canRotate(){
  if(fullMotion.matches!==motionPreference)return false
  const hero=$('#hero')
- return heroVisible&&hero&&!rotationPaused&&!heroHeld&&!document.hidden&&!dlg.open&&
+ return heroVisible&&hero&&!rotationPaused&&!heroHeld&&!document.hidden&&!dlg.open&&!$('#suggest a')&&document.activeElement?.id!=='query'&&
   !hero.querySelector(':focus-visible')
 }
 function scheduleRotation(){
@@ -884,8 +900,8 @@ async function shareCart(){
  if(url.length>1900||!readShared(ids))return notify('Слишком большая корзина для ссылки')
  let copied=false
  try{await navigator.clipboard.writeText(url);copied=true}catch{}
- modal(copied?'Ссылка скопирована':'Ссылка на корзину',`<p>По ссылке видны товары, количество и способ оплаты. Адрес, контакты и данные Trade-In остаются у вас.</p><textarea readonly rows="3" aria-label="Ссылка на корзину">${E(url)}</textarea><a class="line" href="${E(withPayment('#shared/'+ids))}">Посмотреть подборку ${I('right')}</a>`)
- if(!copied)$('dialog textarea').select()
+ modal(copied?'Ссылка скопирована':'Ссылка на корзину',`<p>По ссылке видны товары, количество и способ оплаты. Адрес, контакты и данные Trade-In остаются у вас.</p><textarea readonly rows="3" aria-label="Ссылка на корзину">${E(url)}</textarea>${copied?'':btn('copy','Скопировать ссылку','Скопировать ссылку на корзину','line')}<a class="line" href="${E(withPayment('#shared/'+ids))}">Посмотреть подборку ${I('right')}</a>`)
+ if(!copied)selectForCopy($('dialog textarea'))
 }
 function readShared(data){
  const result=new Map()
@@ -918,16 +934,16 @@ function importCart(){
  lines.forEach((n,id)=>cart[id]=(cart[id]||0)+n)
  save();tapFeedback(true);go('#cart')
 }
-const warranty=`<details class="warranty"><summary>Проверка и гарантия</summary><p>По условиям магазина, технику можно проверить перед покупкой. Салим указывает 14 дней на проверку и описывает обмен или возврат при заводском браке. Перед покупкой уточните условия для выбранного устройства.</p><a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/83">Условия в канале магазина ${I('right')}</a></details>`
+const warranty=`<details class="warranty"><summary>Проверка и гарантия</summary><p>Технику можно проверить перед покупкой. В канале магазина указаны 14 дней на проверку и условия обмена или возврата при заводском браке. Уточните, распространяются ли они на выбранное устройство.</p><a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/83">Условия в канале магазина ${I('right')}</a></details>`
 const showroom=()=>`<section class="showroom"><img src="${asset('gorbushka.webp')}" loading="lazy" decoding="async" alt="Вход в ТЦ Горбушкин двор" width="1060" height="706"><div><h2>Горбушкин двор</h2><p>Москва · м. Багратионовская · VIP-39</p><div class="directions">${btn('pickup',I('pin')+'Как добраться','Схема проезда','pill')}<a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/77">Видео маршрута ${I('right')}</a></div>${warranty}${btn('reviews','Запросить отзывы '+I('right'),'Запросить отзывы у Салима','reviewBtn')}</div></section>`
-const realUsed=`<div class="usedPosts"><h3>Фото из канала Салима</h3><p class="note">Публикации от 9 ноября. Наличие уточняйте у продавца.</p>${[[408,'iPhone 15 · 128 ГБ','Голубой · АКБ 79%'],[407,'iPhone 16 Pro Max · 512 ГБ','Натуральный титан · АКБ 90%']].map(([id,name,info])=>`<div><a href="https://t.me/iphonesalim_opt/${id}" target="_blank" rel="noopener noreferrer">${name}<small>${info} · Открыть фото</small></a>${btn('askVideo:'+id,'Запросить видео','Запросить видео '+name)}</div>`).join('')}</div>`
+const realUsed=`<div class="usedPosts"><h3>Фото из канала Салима</h3><p class="note">Объявления от 9 ноября. Уточните у Салима, какие телефоны ещё в продаже.</p>${[[408,'iPhone 15 · 128 ГБ','Голубой · АКБ 79%'],[407,'iPhone 16 Pro Max · 512 ГБ','Натуральный титан · АКБ 90%']].map(([id,name,info])=>`<div><a href="https://t.me/iphonesalim_opt/${id}" target="_blank" rel="noopener noreferrer">${name}<small>${info} · Открыть фото</small></a>${btn('askVideo:'+id,'Запросить видео','Запросить видео '+name)}</div>`).join('')}</div>`
 let bridge
 function tapFeedback(add=false){
  try{if(add)bridge?.HapticFeedback?.impactOccurred('light');else bridge?.HapticFeedback?.selectionChanged()}catch{}
 }
 function syncBack(){
  if(!bridge)return
- if(dlg.open||page()!=='home')bridge.BackButton.show()
+ if(dlg.open||page()!=='home'||document.activeElement?.id==='query'||$('#suggest')?.childElementCount)bridge.BackButton.show()
  else bridge.BackButton.hide()
 }
 function setupTelegram(){
@@ -939,6 +955,12 @@ function setupTelegram(){
  tg.BackButton.onClick(()=>{
   if(history.state?.zoom)return history.back()
   if(dlg.open)return dlg.close()
+  if(document.activeElement?.id==='query'||$('#suggest')?.childElementCount){
+   $('#suggest')?.replaceChildren()
+   $('#query')?.blur()
+   syncBack()
+   return
+  }
   if(history.state?.origin||history.state?.tradeOrigin)return history.back()
   const up=main.querySelector('.back[href^="#"]')?.hash||main.querySelector('.crumbs a:last-child')?.hash
   go(up||'#home')
@@ -947,6 +969,23 @@ function setupTelegram(){
  syncBack()
 }
 window.addEventListener('telegram-ready',setupTelegram)
+document.addEventListener('focusin',e=>{if(e.target.id==='query'){syncBack();scheduleRotation()}})
+document.addEventListener('focusout',e=>{
+ if(e.target.closest('#search'))setTimeout(()=>{
+  if(!document.activeElement?.closest('#search')){
+   $('#suggest')?.replaceChildren()
+   syncBack()
+   scheduleRotation()
+  }
+ },180)
+})
+document.addEventListener('click',e=>{
+ if(!bridge||!e.target.closest('a[href^="https://t.me/"]')||e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||e.button!==0)return
+ const link=e.target.closest('a')
+ if(typeof bridge.openTelegramLink==='function'){
+  try{bridge.openTelegramLink(link.href);e.preventDefault()}catch{}
+ }
+})
 
 const contacts=`${pickupBlock}${warranty}${btn("reviews","Запросить отзывы","Запросить отзывы","line")}<p>${deliveryTexts[0]}</p><a class="line" href="tel:+79800901623">${I('phone')} +7 980 090-16-23</a><a class="line" target="_blank" rel="noopener noreferrer" href="${seller}">${I('msg')}Написать Салиму</a>`
 const clean=k=>(draft[k]||'').trim()
@@ -957,11 +996,11 @@ function order(){
  }
  const ship=!delivery?['Самовывоз · Горбушкин двор, VIP-39',clean('visit')?'Удобное время — '+clean('visit')+'. Подтвердите, пожалуйста.':'Когда можно забрать заказ?']:
  [deliveryNames[delivery],delivery===2?[clean('carrier')||'СДЭК',clean('cityName'),clean('point')].filter(Boolean).join(' · '):clean('street'),clean('recipient')?'Телефон получателя — '+clean('recipient'):'','Подскажите стоимость и срок доставки.']
- const txt=['Здравствуйте, Салим! Подскажите, есть ли в наличии?',...items().map(({p,v})=>[p.name,desc(v),cart[v.id]+' шт.',money(pay(v)*cart[v.id])].filter(Boolean).join(' · ')),items().some(({p})=>p.slug==='ipad-air')?'Подскажите, у этого iPad Air экран 11″ или 13″?':'',...ship,(delivery===2?'Предпочтительная оплата':'Оплата')+(mode?' картой (+15%)':' наличными'),trade?tradeSummary():'','Итого за товары — '+money(total())+'. Подтвердите, пожалуйста, цену.'].filter(Boolean).join('\n')
+ const txt=['Здравствуйте, Салим! Подскажите, пожалуйста, актуальную цену и наличие.',...items().map(({p,v})=>[p.name,desc(v),cart[v.id]+' шт.',money(pay(v)*cart[v.id])].filter(Boolean).join(' · ')),items().some(({p})=>p.slug==='ipad-air')?'Подскажите, у этого iPad Air экран 11″ или 13″?':'',...ship,(delivery===2?'Предпочтительная оплата':'Оплата')+(mode?' картой (+15%)':' наличными'),trade?tradeSummary():'','Итого за товары — '+money(total())+'.'].filter(Boolean).join('\n')
  const url=seller+'?text='+encodeURIComponent(txt)
- const manual=url.length>1950||delivery&&(clean('recipient')||clean(delivery===2?'point':'street'))
+ const manual=url.length>1950||!!(delivery?(clean('recipient')||(delivery===2?clean('point')||clean('cityName'):clean('street'))):false)
  const tg=`<a class="pill" id="openChat" href="${manual?seller:url}" rel="noopener noreferrer" target="_blank">${I('msg')}${manual?'Открыть чат':'Открыть черновик в Telegram'}</a>`
- modal('Проверьте заявку',`<p class="note">${demo?'Тестовая заявка останется в этом браузере.':manual?'Скопируйте текст, откройте чат с Салимом и вставьте сообщение.':'Сообщение уйдёт Салиму, только когда вы нажмёте «Отправить» в Telegram.'}</p>
+ modal('Проверьте заявку',`<p class="note">${demo?'Тестовая заявка останется в этом браузере.':manual?'Скопируйте заявку и вставьте её в чат с Салимом.':'Сообщение уйдёт Салиму, только когда вы нажмёте «Отправить» в Telegram.'}</p>
  <textarea aria-label="Текст заявки" readonly rows="8">${E(txt)}</textarea>
  <div class="orderBtns">${!demo&&!manual?tg:''}<button class="${manual&&!demo?'pill':'secondary'}" data-a="copy">Скопировать текст</button>${!demo&&manual?tg:''}${demo?'<button class="pill" data-a="makeLead">Создать тестовую заявку</button>':''}</div><button class="line" data-a="close">Изменить заказ</button>`)
 }
@@ -1106,7 +1145,10 @@ document.addEventListener('click',e=>{
  pending=[];save();go('#manage/prices/'+first.id);notify('Обновлено цен в демо · '+count)
  }
 })
-function page(){return location.hash.slice(1).split('?')[0].split('/')[0]||'home'}
+function page(){
+ const route=location.hash.slice(1).split('?')[0].split('/')[0]
+ return !route||route.startsWith('tgWebApp')?'home':route
+}
 function productPage(p,id){
  const selected=p?.variants.find(v=>v.id===id)
  if(!p)return empty('Модель не найдена')
@@ -1152,6 +1194,30 @@ document.addEventListener('submit',e=>{
  if(e.target.id==='search')go($('#query').value.trim()?'#search/'+encodeURIComponent($('#query').value.trim()):'#catalog')
 
 })
+// Embedded browsers may reserve more space than layout viewport units report.
+// Freeze the home layout while typing or zooming, and during toolbar movement.
+let viewportTimer
+function fitStorefront(){
+ const root=document.documentElement,view=window.visualViewport
+ if((view&&Math.abs(view.scale-1)>.02)||document.activeElement?.matches('input,textarea,select'))return
+ const h=Math.round(Math.min(innerHeight,view?.height||innerHeight))
+ if(innerWidth>560||h<innerWidth||h>780){
+  root.removeAttribute('data-short')
+  root.style.removeProperty('--store-vh')
+  return
+ }
+ root.dataset.short=h<610?'small':'compact'
+ root.style.setProperty('--store-vh',h/100+'px')
+}
+function scheduleFit(){
+ clearTimeout(viewportTimer)
+ viewportTimer=setTimeout(fitStorefront,140)
+}
+fitStorefront()
+window.addEventListener('pageshow',fitStorefront)
+window.addEventListener('resize',scheduleFit,{passive:true})
+window.visualViewport?.addEventListener('resize',scheduleFit,{passive:true})
+document.addEventListener('focusout',e=>{if(e.target.matches('input,textarea,select'))scheduleFit()})
 function fitSearch(){
  const box=$('#suggest')
  if(!box?.childElementCount)return
@@ -1226,15 +1292,25 @@ document.addEventListener('click',async e=>{
    if(link.matches('.findTitle a'))history.replaceState(null,'',dest)
    render(true);return
   }
-  if(/^#(item|compare|used)\//.test(dest)&&['catalog','pick','search','favorites','compare','bundle','home','shared'].includes(page())&&!link.closest('#suggest')){
+  if(/^#(item|compare|used)\//.test(dest)&&['catalog','pick','search','favorites','compare','bundle','home','shared','cart'].includes(page())&&!link.closest('#suggest')){
    e.preventDefault()
    history.replaceState({...history.state,position:scrollY},'',location.href)
    history.pushState({origin:location.hash||'#home'},'',dest)
    render(true);return
   }
  }
- if(!e.target.closest('#search'))$('#suggest').innerHTML=''
- if(e.target.closest('#suggest a')){e.preventDefault();go(e.target.closest('a').hash);return}
+ if(!e.target.closest('#search')&&$('#suggest').childElementCount){
+  $('#suggest').replaceChildren()
+  syncBack();scheduleRotation()
+ }
+ if(link?.closest('#suggest')&&!e.defaultPrevented&&!e.metaKey&&!e.ctrlKey&&!e.shiftKey&&!e.altKey&&e.button===0){
+  e.preventDefault()
+  const origin='#search/'+encodeURIComponent($('#query').value.trim())
+  if(location.hash!==origin)history.pushState(null,'',origin)
+  else history.replaceState(null,'',origin)
+  history.pushState({origin},'',link.hash)
+  render(true);return
+ }
  if(e.target.closest('dialog a[href^="#"]'))dlg.close()
  const b=e.target.closest('[data-a]');if(!b)return
  const [a,k,n]=b.dataset.a.split(':')
@@ -1428,7 +1504,7 @@ case 'fav':{
    await navigator.clipboard.writeText(t.value)
    b.textContent='Скопировано'
   }catch{
-   t.focus();t.select();t.setSelectionRange(0,t.value.length)
+   selectForCopy(t)
    b.textContent='Скопируйте выделенный текст'
   }
   break

@@ -22,7 +22,7 @@ swap:'M3 8h17l-5-5M21 16H4l5 5',msg:'M21 11a9 9 0 0 1-12 9l-6 1 1-6a9 9 0 1 1 17
 trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
 check:'M4 12l5 5L20 6',menu:'M3 6h18M3 12h18M3 18h18',zoom:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5M7 10.5h7M10.5 7v7'}
 const I=n=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[n]}"/></svg>`
-const logo=`<a class="brand" href="#home" aria-label="iPhone by Salim"><i class="airMark" aria-hidden="true">S</i>iPhone <span>by Salim</span></a>`
+const logo=`<a class="brand" href="#home" aria-label="iPhone by Salim"><i class="airMark" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="14" fill="#0065dc"/><path fill="#3599ff" d="M0 14Q0 0 14 0H30Q44 0 44 14V19Q15 10 0 32Z"/><path fill="white" d="M35 9H20C8 9 5 22 16 25L25 27Q28 28 24 29H13L8 35H24C36 35 39 22 28 19L19 17Q16 16 20 15H30Z"/><path fill="#b4ddff" d="M11 15Q9 21 25 27L16 25Q6 22 11 15M33 29Q35 23 19 17L28 19Q38 22 33 29"/></svg></i>iPhone <span>by Salim</span></a>`
 const E=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
 const product=k=>db.find(p=>p.slug===k),groups=[...new Set(db.map(p=>p.group))]
@@ -282,7 +282,7 @@ function refreshKits(){
   return
  }
  const line=limit?'На iPhone остаётся '+money(limit-baseCost):'Комплекты от '+money(minimum)
- results.innerHTML=`<h3>${line}</h3><p>${paymentLabel()} · без доставки. Показываем самые доступные комплектации.</p><div class="kitGrid">${ok.map(({p,v})=>{
+ results.innerHTML=`<h3>${line}</h3><p>${paymentLabel()} · без доставки. Цены за базовые комплектации.</p><div class="kitGrid">${ok.map(({p,v})=>{
   const sum=pay(v)+baseCost
   return `<div class="kitOption">${kitLine({p,v})}<div class="kitSum"><b>Вместе ${money(sum)}</b>${limit?'<span>Остаток '+money(limit-sum)+'</span>':''}</div>${btn('addKit:'+v.id+':'+extra,'Комплект в корзину','Добавить комплект с '+p.name,'pill')}</div>`
  }).join('')}</div>`
@@ -388,7 +388,7 @@ function cover(){
  const title=slide===2?'iPhone <em>Air</em>':E(p.name)
  const art=img(p,v,photo).replace('<img ','<img fetchpriority="high" ')
  const next=(slide+1)%covers.length,previous=(slide+covers.length-1)%covers.length
- return `<div class="aHero model${slide} frost${finish}">
+ return `<div class="aHero model${slide} frost${finish}" data-model="${slide}">
  <div class="aText"><h1>${title}</h1><p>${E(v.storage)} · ${E(v.label)}</p></div>
  <a href="${dest}" class="airPhoto" aria-label="Подробнее об ${E(p.name)}">
  <span class="cut cover${slide}" aria-hidden="true"><span class="phoneBack back${finish}">${art}</span></span></a>
@@ -671,7 +671,7 @@ function recommend(){
   return `<section class="offer"><a href="${linkP(p,v)}">${img(p,v)}<span><b>${E(p.name)}</b><span class="variant">${E(desc(v))}</span><strong>${money(pay(v))}</strong></span>${I('right')}</a>${action}</section>`
  }).join('')
  const more=all.length&&limit&&!ok.length?`<p>Самый доступный вариант — ${E(all[0].p.name)} за ${money(pay(all[0].v))}. Это на ${money(pay(all[0].v)-limit)} выше бюджета.</p><button class="pill" data-a="nolimit">Убрать лимит</button>`:''
- return `<div class="matchnote">${ok.length?(ok.length===1?'Подходит 1 модель.':`Подходят ${ok.length} ${ok.length<5?'модели':'моделей'}.`)+(ok.length===1?' Показана самая доступная версия.':' Показана самая доступная версия каждой модели.'):limit&&size?`До ${money(limit)} нет iPhone с памятью ${size>=1024?size/1024+' ТБ':size+' ГБ'}${type==='any'?'':type==='digital'?' и только eSIM':' и слотом для SIM'}.`:'По этим условиям моделей нет. Попробуйте изменить фильтры.'}</div>
+ return `<div class="matchnote">${ok.length?(ok.length===1?'Подходит 1 модель.':`Подходят ${ok.length} ${ok.length<5?'модели':'моделей'}.`)+(ok.length===1?' Показана самая доступная версия.':' Для каждой модели указана минимальная цена.'):limit&&size?`До ${money(limit)} нет iPhone с памятью ${size>=1024?size/1024+' ТБ':size+' ГБ'}${type==='any'?'':type==='digital'?' и только eSIM':' и слотом для SIM'}.`:'По этим условиям моделей нет. Попробуйте изменить фильтры.'}</div>
  ${pinned?`<div class="pinInfo"><span>Сравниваем с <b>${E(pinned.p.name)}</b> · ${E(desc(pinned.v))}</span>${icon('pin:','close','Убрать из сравнения')}</div>`:''}
  ${!ok.length?relaxed(limit,size,type):''}${more}<div class="offerRows">${rows}</div>`
 }
@@ -822,16 +822,16 @@ function detail(p,v){
  (v.kit==='Версия RU'?'<p class="note">Уточните раскладку клавиатуры и комплект у Салима.</p>':v.kit==='Стандартная'?'<p class="note">Мощность адаптера уточним перед заказом.</p>':'<p class="note">Адаптер питания · 70 Вт</p>'):options('storage',storageTitle,storage)}
 
 ${options('sim','Связь',values('sim').sort().reverse())}
- ${v.sim?`<p class="note">${v.sim==='eSIM'?'eSIM — цифровая SIM-карта. У этой версии нет слота для пластиковой карты.':'Можно использовать обычную nano-SIM и цифровую eSIM.'}</p>`:''}
+ ${v.sim?`<p class="note">${v.sim==='eSIM'?'eSIM — цифровая SIM-карта. Слота для обычной SIM нет.':'Можно использовать обычную nano-SIM и цифровую eSIM.'}</p>`:''}
  <div class="price"><strong>${money(pay(v))}</strong><span>${mode?'картой (+15%)':'наличными'}</span></div>
  <div class="secondPrice">${money(cost(v,1-mode))} ${mode?'наличными':'картой (+15%)'}</div>${appraisal(pay(v))}
  ${p.slug==='ipad-air'?'<p class="clarify">Размер экрана уточним у Салима при заказе — 11″ или 13″.</p>':''}
  ${payments()}<div class="buy">${desc(v)?`<div class="buyVersion" aria-live="polite">${E(desc(v))}</div>`:''}<button class="pill" data-a="add">${cart[v.id]?'К корзине':'В корзину'} <span>${money(pay(v))}</span></button></div>
  <div class="productActions">${sizes[p.slug]?btn('bodySize',I('size')+'Размеры','Сравнить размеры '+p.name):''}${watchButton(v)}</div>
- <button class="pickupInline" data-a="pickup">${I('pin')}Самовывоз · Горбушкин двор ${I('right')}</button>
+ <button class="pickupInline" data-a="pickup">${I('pin')}Горбушкин двор · VIP-39 ${I('right')}</button>
  <button class="trade" data-a="trade">${I('swap')}<span><b>Trade-In</b>${trade?'Проверить данные для обмена':'Оценить мой iPhone'}</span></button>
- <button class="requestDeal" data-a="priceRequest">${I("msg")}Хочу дешевле</button><button data-a="delivery" class="delivery">${I('pin')}Самовывоз и доставка </button>
- ${!demo&&location.protocol!=='file:'?btn('share','Скопировать ссылку на эту версию','Скопировать ссылку','share'):''}
+ <button class="requestDeal" data-a="priceRequest">${I("msg")}Предложить свою цену</button><button data-a="delivery" class="delivery">${I('pin')}Условия доставки </button>
+ ${!demo&&location.protocol!=='file:'?btn('share','Скопировать ссылку','Скопировать ссылку','share'):''}
  ${saving(p,v)}${p.group==='iPhone'?upgrade(p,v)+priceGuide(p,v)+alternativePhones(v):''}
  <details><summary>О модели</summary><p>${E(p.description)}</p></details>
  <details><summary>Характеристики</summary>${[['Модель',p.name],['Цвет',v.label],[storageTitle,v.storage],['Тип SIM',v.sim],...p.specs].filter(a=>a[1]).map(([k,t])=>`<div class="row spec">${k}<b>${E(t)}</b></div>`).join('')}</details>${warranty}</section></div>`
@@ -842,22 +842,136 @@ let motionPreference=fullMotion.matches
 let rotationTimer,rotationPaused=!motionPreference,heroVisible=false,heroHeld=false
 const rotationTitle=()=>rotationPaused?'Включить автопрокрутку':'Остановить автопрокрутку'
 function rotationButton(){
- return `<button type="button" class="rotation" data-a="rotation" data-paused="${rotationPaused}" aria-label="${rotationTitle()}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="playIcon" d="M6 4L19 12L6 20Z"/><path class="pauseIcon" d="M6 4H10V20H6ZM14 4H18V20H14Z"/></svg></button>`
+ return `<button type="button" class="rotation" data-a="rotation" data-paused="${rotationPaused}" aria-label="${rotationTitle()}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle class="track" cx="12" cy="12" r="10"/><circle class="progress" cx="12" cy="12" r="10" pathLength="100"/><path class="playIcon" d="M9 7L17 12L9 17Z"/><path class="pauseIcon" d="M8 7H10.8V17H8ZM13.2 7H16V17H13.2Z"/></svg></button>`
 }
-function showSlide(index){
+// Decode the incoming photo before committing the new model, price and link.
+// Only the latest request can replace the visible banner.
+let slideRequest=0
+async function showSlide(index){
+ const root=$('#hero')
+ if(!root)return
+ const token=++slideRequest
+ clearTimeout(rotationTimer)
  slide=index
- $('#hero').innerHTML=banner()
+ const current=root.querySelector('.aHero')
+ if(!current){
+  root.innerHTML=banner()
+  scheduleRotation()
+  return
+ }
+ const from=Number(current.dataset.model)
+ const changingModel=from!==index
+ const direction=(index-from+covers.length)%covers.length===1?1:-1
+ const part=document.createElement('div')
+ part.innerHTML=cover()
+ const incoming=part.firstElementChild
+ const photo=incoming.querySelector('img')
+ const stillCurrent=()=>token===slideRequest&&current.isConnected
+ if(current.querySelector('.airPhoto img').src===photo.src){
+  root.removeAttribute('aria-busy')
+  scheduleRotation()
+  return
+ }
+ root.setAttribute('aria-busy','true')
+ try{
+  if(photo.decode)await photo.decode()
+  else if(!photo.complete)await new Promise((ok,fail)=>{photo.onload=ok;photo.onerror=fail})
+ }catch{}
+ if(!stillCurrent())return
+ const moving=interactions.get(current.querySelector('.cut:not(.leaving)'))
+ if(moving?.playState==='running'&&changingModel){
+  await moving.finished.catch(()=>{})
+  if(!stillCurrent())return
+ }
+ root.removeAttribute('aria-busy')
+ if(!photo.naturalWidth){
+  slide=from
+  finishBySlide[from]=Number(current.querySelector('[aria-pressed=true]').dataset.a.split(':')[1])
+  setRotationPaused(true)
+  notify('Фото не загрузилось. Попробуйте ещё раз.')
+  return
+ }
+ const get=selector=>current.querySelector(selector)
+ const next=selector=>incoming.querySelector(selector)
+ const fade=fullMotion.matches&&typeof current.animate==='function'
+ const oldSurface=getComputedStyle(current).backgroundImage
+ const art=get('.airPhoto')
+ const old=art.querySelector('.cut:not(.leaving)')
+ const fresh=next('.cut')
+ const step=direction*Math.round(old.getBoundingClientRect().width*1.06)
+ const previousShadow=getComputedStyle(old.firstElementChild).boxShadow
+ const previousTitle=get('.aText h1')
+ const label=changingModel&&fade?previousTitle.cloneNode(true):null
+ if(label){
+  const bounds=previousTitle.getBoundingClientRect(),parent=current.getBoundingClientRect()
+  label.className='leaving oldTitle'
+  label.setAttribute('aria-hidden','true')
+  Object.assign(label.style,{left:bounds.left-parent.left+'px',top:bounds.top-parent.top+'px',fontSize:getComputedStyle(previousTitle).fontSize})
+ }
+ current.querySelectorAll('.leaving').forEach(node=>node.remove())
+ current.className=incoming.className
+ current.dataset.model=index
+ for(const selector of ['.airPhoto','.aChoose']){
+  get(selector).href=next(selector).getAttribute('href')
+  get(selector).setAttribute('aria-label',next(selector).getAttribute('aria-label'))
+ }
+ for(const selector of ['.previous','.next'])get(selector).dataset.a=next(selector).dataset.a
+ for(const selector of ['.aText h1','.aText p','.aShop strong']){
+  const el=get(selector)
+  if(el.innerHTML===next(selector).innerHTML)continue
+  el.innerHTML=next(selector).innerHTML
+  if(fade&&selector==='.aText h1'){
+   motion(el,[{opacity:0,translate:'0 5px'},{opacity:0,offset:.28},{opacity:1,translate:'0 0'}],400,'ease-out')
+  }else if(fade)motion(el,[{opacity:.42,translate:'0 4px'},{opacity:1,translate:'0 0'}],320)
+ }
+ const swatches=incoming.querySelectorAll('.airColors button')
+ current.querySelectorAll('.airColors button').forEach((button,i)=>{
+  for(const key of ['aria-label','aria-pressed'])button.setAttribute(key,swatches[i].getAttribute(key))
+  button.firstElementChild.style.cssText=swatches[i].firstElementChild.style.cssText
+ })
+ old.classList.add('leaving')
+ old.firstElementChild.style.boxShadow=previousShadow
+ art.prepend(fresh)
+ if(fade){
+  const tint=document.createElement('span')
+  tint.className='previousTint leaving'
+  tint.setAttribute('aria-hidden','true')
+  tint.style.backgroundImage=oldSurface
+  current.prepend(tint)
+  const fadeOut=(node,frames,ms,easing)=>{
+   const effect=motion(node,frames,ms,easing)
+   if(!effect){node.remove();return}
+   effect.finished.then(()=>node.remove(),()=>node.remove())
+  }
+  if(label){
+   get('.aText').append(label)
+   fadeOut(label,[{opacity:1},{opacity:0,translate:'0 -5px'}],95,'ease-out')
+  }
+  const glide='cubic-bezier(.35,0,.18,1)'
+  fadeOut(tint,[{opacity:1},{opacity:0}],changingModel?620:370,glide)
+  if(changingModel){
+   fadeOut(old,[{opacity:1,translate:'0 0'},{opacity:0,translate:-step+'px 0'}],550,glide)
+   motion(fresh,[{opacity:0,translate:step+'px 0'},{opacity:1,translate:'0 0'}],550,glide)
+  }else{
+   fadeOut(old,[{opacity:1},{opacity:1,offset:.55},{opacity:0}],320)
+   motion(fresh,[{opacity:0},{opacity:1}],300)
+  }
+ }else old.remove()
  scheduleRotation()
 }
+
 function canRotate(){
  if(fullMotion.matches!==motionPreference)return false
  const hero=$('#hero')
- return heroVisible&&hero&&!rotationPaused&&!heroHeld&&!document.hidden&&!dlg.open&&!$('#suggest a')&&document.activeElement?.id!=='query'&&
+ return heroVisible&&hero&&!hero.hasAttribute('aria-busy')&&!rotationPaused&&!heroHeld&&!document.hidden&&!dlg.open&&!$('#suggest a')&&document.activeElement?.id!=='query'&&
   !hero.querySelector(':focus-visible')
 }
 function scheduleRotation(){
  clearTimeout(rotationTimer)
+ const clock=$('#hero .rotation .progress')
+ if(clock)interactions.get(clock)?.cancel()
  if(!canRotate())return
+ if(clock)motion(clock,[{strokeDashoffset:100},{strokeDashoffset:0}],slideDelay,'linear')
  rotationTimer=setTimeout(()=>{
   if(canRotate())showSlide((slide+1)%covers.length)
  },slideDelay)
@@ -907,13 +1021,14 @@ function syncMotionPreference(){
  interactions.clear()
  setRotationPaused(!motionPreference)
 }
-function motion(el,frames,duration){
+function motion(el,frames,duration,easing='cubic-bezier(.2,0,0,1)'){
  if(!el?.isConnected||!el.animate||!fullMotion.matches)return
  interactions.get(el)?.cancel()
- const effect=el.animate(frames,{duration,easing:'cubic-bezier(.2,0,0,1)'})
+ const effect=el.animate(frames,{duration,easing})
  interactions.set(el,effect)
  const clear=()=>{if(interactions.get(el)===effect)interactions.delete(el)}
  effect.onfinish=effect.oncancel=clear
+ return effect
 }
 function addedToCart(id){
  const button=$('main [data-a="buyNow:'+id+'"]')
@@ -938,10 +1053,13 @@ function revealPhoto(previous,direction){
  holder.append(previous)
  const start=()=>{
   if(!image.isConnected)return
-  previous.remove()
-  motion(image,[{opacity:.35,transform:'translateX('+direction*14+'px)'},{opacity:1,transform:'translateX(0)'}],220)
+  previous.classList.add('fading')
+  const fade=motion(previous,[{opacity:1,translate:'0 0'},{opacity:0,translate:(-direction*22)+'px 0'}],210)
+  if(fade)fade.finished.then(()=>previous.remove(),()=>previous.remove())
+  else previous.remove()
+  motion(image,[{opacity:0,translate:(direction*30)+'px 0'},{opacity:1,translate:'0 0'}],300)
  }
- if(image.complete)start()
+ if(image.complete&&image.naturalWidth)start()
  else{
   image.addEventListener('load',start,{once:true})
   image.addEventListener('error',()=>previous.remove(),{once:true})
@@ -949,7 +1067,7 @@ function revealPhoto(previous,direction){
 }
 function showPhoto(index,direction=Math.sign(index-photo)){
  if(index===photo)return
- const previous=$('.large .outgoing')||$('.large img')
+ const previous=$('.large .outgoing:not(.fading)')||$('.large img')
  photo=index
  main.innerHTML=detail(current,variant)
  revealPhoto(previous,direction)
@@ -959,7 +1077,7 @@ function priceChange(){
 }
 function selectVariant(next){
  tapFeedback()
- const previous=$('.large .outgoing')||$('.large img'),oldPrice=pay(variant)
+ const previous=$('.large .outgoing:not(.fading)')||$('.large img'),oldPrice=pay(variant)
  const colorChanged=photos(current,variant)!==photos(current,next)
  if(dlg.open)dlg.close()
  if(colorChanged)photo=0
@@ -993,8 +1111,8 @@ const seller='https://t.me/Nazar_1_s'
 const address='Москва, Багратионовский проезд, 7, корп. 3'
 const map='https://yandex.ru/maps/?text='+encodeURIComponent(address+', Горбушкин двор')
 const pickupBlock=`<div class="routeBox"><b>Горбушкин двор · VIP-39</b><p>${address}</p><div class="path"><span>м. Багратионовская</span><span>ТЦ «Горбушкин двор»</span><span>Павильон VIP-39</span></div>
-<div class="routeActions"><a target="_blank" rel="noopener noreferrer" href="${map}">${I('pin')}На карте</a><a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/77"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>Видео пути</a></div></div>`
-const deliveryTexts=['До поездки уточните наличие и согласуйте время с Салимом.','Пришлите район и удобное время. Салим уточнит стоимость и срок доставки в Telegram.','Выберите СДЭК или Яндекс Доставку. Стоимость и условия оплаты уточните в Telegram.']
+<div class="routeActions"><a target="_blank" rel="noopener noreferrer" href="${map}">${I('pin')}На карте</a><a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/77"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8Z"/></svg>Видео маршрута</a></div></div>`
+const deliveryTexts=['Перед поездкой уточните наличие и время самовывоза.','Пришлите район и удобное время. Салим уточнит стоимость и срок доставки в Telegram.','Выберите СДЭК или Яндекс Доставку. Стоимость и условия оплаты уточните в Telegram.']
 const draft={}
 const field=(key,label,hint,type='text',max=90)=>`<label>${label}<input id="${key}" data-field type="${type}" placeholder="${hint}" maxlength="${max}" autocomplete="off" value="${E(draft[key])}"></label>`
 
@@ -1062,9 +1180,9 @@ function compareWith(id){
  render(true)
 }
 function priceRequest(){
- modal('Хочу дешевле',`<form id="priceRequest"><strong>${E(current.name)}</strong><p>${E(desc(variant))}</p>${dualPrices(variant)}
+ modal('Предложить свою цену',`<form id="priceRequest"><strong>${E(current.name)}</strong><p>${E(desc(variant))}</p>${dualPrices(variant)}
  <label for="wanted">Мой бюджет, ₽</label><input id="wanted" inputmode="numeric" required maxlength="14" autocomplete="off" placeholder="Введите сумму">
- <p class="note">Подготовим сообщение Салиму. Отправьте его в Telegram, чтобы обсудить цену.</p>
+ <p class="note">Перед отправкой в Telegram вы сможете проверить текст.</p>
  <button class="pill">Подготовить сообщение</button></form>`)
 }
 dlg.addEventListener('submit',e=>{
@@ -1122,7 +1240,7 @@ function importCart(){
  lines.forEach((n,id)=>cart[id]=(cart[id]||0)+n)
  save();tapFeedback(true);go('#cart')
 }
-const warranty=`<details class="warranty"><summary>Проверка и гарантия</summary><p>Проверьте устройство до оплаты. В условиях магазина указан срок проверки 14 дней. Уточните у Салима, как действовать при обнаружении брака и что сохранить из комплекта.</p><a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/83">Условия в канале магазина ${I('right')}</a></details>`
+const warranty=`<details class="warranty"><summary>Проверка и гарантия</summary><p>Проверьте устройство до оплаты. Магазин указывает срок проверки 14 дней. Уточните у Салима условия возврата и что сохранить из комплекта.</p><a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/83">Условия в канале магазина ${I('right')}</a></details>`
 const showroom=()=>`<section class="showroom"><img src="${asset('gorbushka.webp')}" loading="lazy" decoding="async" alt="Вход в ТЦ Горбушкин двор" width="1060" height="706"><div><h2>Горбушкин двор</h2><p>м. Багратионовская · Павильон VIP-39</p><div class="directions">${btn('pickup',I('pin')+'Как добраться','Схема проезда','pill')}<a target="_blank" rel="noopener noreferrer" href="https://t.me/iphonesalim/77">Видео маршрута ${I('right')}</a></div><p class="arrival">Перед поездкой уточните наличие и время самовывоза.</p>${warranty}${btn('reviews','Запросить отзывы '+I('right'),'Запросить отзывы у Салима','reviewBtn')}</div></section>`
 const realUsed=`<div class="usedPosts"><h3>Фото из канала Салима</h3><p class="note">Объявления от 9 ноября. Уточните у Салима, какие телефоны ещё в продаже.</p>${[[408,'iPhone 15 · 128 ГБ','Голубой · АКБ 79%'],[407,'iPhone 16 Pro Max · 512 ГБ','Натуральный титан · АКБ 90%']].map(([id,name,info])=>`<div><a href="https://t.me/iphonesalim_opt/${id}" target="_blank" rel="noopener noreferrer">${name}<small>${info} · Открыть фото</small></a>${btn('askVideo:'+id,'Запросить видео','Запросить видео '+name)}</div>`).join('')}</div>`
 let bridge
@@ -1182,7 +1300,7 @@ function order(){
  if(delivery&&phone&&(!/^\+?[\d\s()-]+$/.test(phone)||!/^\d{10,15}$/.test(phone.replace(/\D/g,'')))){
   const input=$('#recipient');input.setCustomValidity('Введите от 10 до 15 цифр или оставьте поле пустым');input.reportValidity();return
  }
- const ship=!delivery?['Самовывоз · Горбушкин двор, VIP-39',clean('visit')?'Удобное время — '+clean('visit')+'. Подтвердите, пожалуйста.':'Когда можно забрать заказ?']:
+ const ship=!delivery?['Горбушкин двор · VIP-39, VIP-39',clean('visit')?'Удобное время — '+clean('visit')+'. Подтвердите, пожалуйста.':'Когда можно забрать заказ?']:
  [deliveryNames[delivery],delivery===2?[clean('carrier')||'СДЭК',clean('cityName'),clean('point')].filter(Boolean).join(' · '):clean('street'),clean('recipient')?'Телефон получателя — '+clean('recipient'):'','Подскажите стоимость и срок доставки.']
  const txt=['Здравствуйте, Салим! Подскажите, пожалуйста, актуальную цену и наличие.',...items().map(({p,v})=>[p.name,desc(v),cart[v.id]+' шт.',money(pay(v)*cart[v.id])].filter(Boolean).join(' · ')),items().some(({p})=>p.slug==='ipad-air')?'Подскажите, у этого iPad Air экран 11″ или 13″?':'',...ship,(delivery===2?'Предпочтительная оплата':'Оплата')+(mode?' картой (+15%)':' наличными'),trade?tradeSummary():'','Итого за товары — '+money(total())+'.'].filter(Boolean).join('\n')
  const url=seller+'?text='+encodeURIComponent(txt)
@@ -1411,6 +1529,14 @@ function announce(text){updates.textContent=text||''}
 document.addEventListener('keydown',e=>{
  if(!e.target.closest('#search')||e.isComposing)return
  const input=$('#query'),box=$('#suggest')
+ if(e.key==='Escape'&&!box.hasChildNodes()&&page()!=='search'){
+  e.preventDefault()
+  $('.lookup').classList.remove('visible')
+  const trigger=$('[data-a=lookup]')
+  trigger.setAttribute('aria-expanded','false')
+  trigger.focus()
+  return
+ }
  if(e.key==='Escape'&&box.hasChildNodes()){
   e.preventDefault()
   box.replaceChildren()
@@ -1602,20 +1728,26 @@ document.addEventListener('click',async e=>{
   const box=$('.lookup')
   const visible=page()==='search'||box.classList.toggle('visible')
   b.setAttribute('aria-expanded',String(visible))
-  if(visible)$('#query').focus()
+  if(visible){
+   $('#query').focus()
+   motion(box,[{opacity:.35,translate:'0 -5px'},{opacity:1,translate:'0 0'}],180)
+  }
   break
  }
  case 'finish':{
   setRotationPaused(true)
+  slide=Number(b.closest('.aHero').dataset.model)
   finishBySlide[slide]=Number(k)
   showSlide(slide)
-  if(!e.detail)$('#hero .airColors [aria-pressed=true]').focus({preventScroll:true})
+  if(!e.detail)b.focus({preventScroll:true})
   break
  }
  case 'rotation':setRotationPaused(!rotationPaused);break
  case 'slide':{
   const keyboard=e.detail===0
-  tapFeedback();showSlide(+k)
+  tapFeedback()
+  const step=b.classList.contains('previous')?-1:1
+  showSlide((slide+step+covers.length)%covers.length)
   if(keyboard)$('#hero .'+(b.classList.contains('previous')?'previous':'next'))?.focus({preventScroll:true})
   break
  }
@@ -1932,7 +2064,7 @@ function usedPage(id){
    ${videoValid(u.url)?`<a class="line" href="${E(u.url)}" target="_blank" rel="noopener noreferrer">${I('msg')}Видео этого iPhone в Telegram ${I('right')}</a>`:btn('askVideo:'+u.id,I('msg')+'Запросить видео','Запросить видео','line')}
    ${u.status==='В наличии'?btn('askUsed:'+u.id,'Уточнить наличие','Подготовить сообщение','pill'):''}
    ${demo?`<a href="#manage/used/${u.id}" class="line">Изменить объявление</a>`:''}
-   <button class="delivery" data-a="pickup">${I('pin')}Самовывоз · Горбушкин двор ${I('right')}</button></section></div>`
+   <button class="delivery" data-a="pickup">${I('pin')}Горбушкин двор · VIP-39 ${I('right')}</button></section></div>`
  }
  const visible=stock.filter(x=>['В наличии','В резерве'].includes(x.status))
  return crumbs([['home','Главная'],['catalog','Каталог']])+`<div class="row heading"><h2>Б/У iPhone</h2>${demo?'<a href="#manage/used">Управление</a>':''}</div>

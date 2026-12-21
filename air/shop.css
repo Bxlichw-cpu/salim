@@ -1863,7 +1863,8 @@ html nav{background:var(--panel);border-color:#ccd5e0}
 .lookup #search{background:var(--soft);border-radius:24px}
 .lookup #search:focus-within{background:white;border-color:var(--accent);box-shadow:0 0 0 3px var(--lilac)}
 .lookup #suggest:not(:empty){overscroll-behavior:contain}
-.airMark{font-style:italic;padding-right:2px}
+.brand .airMark svg{width:100%;height:100%;stroke:none}
+html .brand .airMark{background:none}
 html .mast .headMenu{color:var(--ink)}
 :root:not([data-look]) .shopCard .cardTools .ib,html .gallery .ib{color:#42516a}
 :root:not([data-look]) .shopCard .cardTools .liked,html .gallery .liked{color:var(--accent)}
@@ -1896,7 +1897,6 @@ html .aHero.model1.frost2{--sky:#bfcfe3;--wind:#e7f3fc}
 .airColors{gap:3px}
 .airColors button{border-radius:50%}
 .airColors button i{transition:transform .2s ease}
-.airColors button:active i{transform:scale(.87)}
 .airPhoto .cut .phoneBack{box-shadow:1px 2px 1px #56687d,3px 4px 1px #dee6ee,5px 5px 2px #758496,17px 13px 31px #253b5747}
 .model0.frost2 .airPhoto .phoneBack{box-shadow:1px 2px 1px #904421,3px 4px 1px #ffbb80,5px 5px 2px #ac5420,17px 13px 31px #4b302043}
 html .config .option[data-option=color] .choices button{position:relative}
@@ -1968,7 +1968,46 @@ html .config .option[data-option=color] .choices button{position:relative}
  html .recentStrip a:hover,html .departments .dept:hover>span{background:var(--lilac)}
  .airColors button:hover i{transform:scale(1.1)}
 }
+.previousTint{position:absolute;inset:0;z-index:-2;pointer-events:none}
+.aText .oldTitle{position:absolute;white-space:nowrap}
+.airPhoto .cut:not(.leaving){z-index:1}
+.airPhoto{isolation:isolate}
+html .aText h1:not(.leaving){min-height:clamp(47px,6.7vw,87px)}
+@media(max-width:800px){html .aText h1:not(.leaving){min-height:clamp(43px,12.2vw,63px)}}
+@media(max-width:800px) and (max-height:710px){html .aText h1:not(.leaving){min-height:clamp(32px,6.2svh,43px)}}
+html .aHero:before,html .aHero:after{pointer-events:none}
+.aHero .leaving{pointer-events:none}
+.airControls .rotation svg{width:26px;height:26px}
+.airControls .track,.airControls .progress{fill:none;stroke:currentColor;stroke-width:1.25}
+.airControls .track{opacity:.2}
+.airControls .progress{stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transform:rotate(-90deg);transform-origin:center}
+.airControls .rotation[data-paused=true] .progress{visibility:hidden}
+.aHero .airColors i{transition:background-color .28s ease-out,box-shadow .2s ease-out,transform .15s ease-out}
+.aHero .airColors button[aria-pressed=true] i{outline:0;box-shadow:0 0 0 3px #e5edf5,0 0 0 5px var(--accent)}
+.aHero .airPhoto{touch-action:pan-y pinch-zoom}
+html .aHero .aText p{min-height:1.3em}
+@media(min-width:801px){
+ html .airPhoto{clip-path:inset(-5% -10% -5% -1%)}
+}
+html .sorter #sort{appearance:auto;background-color:var(--soft);background-image:none;cursor:pointer}
+html .offer,html .kitOption,html .showroom,html .usedPosts,html .grid article:not(.shopCard){background:var(--soft);border:0;border-radius:20px}
+html .offer img,html .kitLine img,html .grid article:not(.shopCard) img{mix-blend-mode:multiply}
+html .offer .pair,html .kitSum,html .usedPosts>div{border-color:#d7dfe8}
+html .showroom p,html .usedPosts small,html .usedPosts p,html .offer .variant,html .kits p,html .familyBody small{color:var(--muted)}
+html .offerRows,html .kitGrid{gap:12px}
+html .summary .fields{background:#f8fafc}
+html .config .trade,html .config .productActions button,html .config .pay button:not(.sel){background:var(--soft)}
+html .config .requestDeal,html .config .delivery,html .config .pickupInline,html .config .share{
+ min-height:46px;justify-content:flex-start;text-align:left;color:var(--deep);font-size:14px;gap:9px;margin:4px 0
+}
+html .config .trade{margin:6px 0}
+html .config .productActions{margin-bottom:6px}
+html .config .share{padding-inline:0}
+html .config .warranty,html .config details{border-color:var(--line)}
+html .gallery .large img.outgoing{pointer-events:none;background:none}
+html .helpRow{border-color:#b8c6d5}
 @media(prefers-reduced-motion:no-preference){
- .airPhoto .cut{animation:arrive .46s cubic-bezier(.2,.75,.3,1)}
- @keyframes arrive{from{opacity:.4;translate:0 6px}}
+ .aHero .airColors button:enabled:active i{transform:scale(.96)}
+ .racks a,.miniShelf a,.aChoose{transition:scale .15s ease-out,background-color .15s ease-out}
+ .racks a:active,.miniShelf a:active,.aChoose:active{scale:.96}
 }

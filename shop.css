@@ -930,20 +930,52 @@ nav .navlink:not(.active) svg{color:inherit}
 .cover{height:clamp(345px,31vw,420px);position:relative;isolation:isolate;overflow:hidden;color:white;background:radial-gradient(ellipse 54% 132% at 76% 88%,#c1b2ff,transparent 78%),linear-gradient(116deg,#321480 1%,#632bdf 44%,#9068ff);touch-action:pan-y pinch-zoom;--edge:6%}
 .cover1{background:radial-gradient(ellipse 55% 125% at 80% 90%,#f4d4fb,transparent 73%),linear-gradient(120deg,#4b177e,#9147d6 60%,#c48ce8)}
 .cover2{background:radial-gradient(ellipse 58% 124% at 80% 82%,#b5d2ff,transparent 75%),linear-gradient(115deg,#291175,#4737b5 50%,#7969e3)}
-.coverTarget,.phones{position:absolute;inset:0}
+.coverTarget{position:absolute;inset:0}
 .cover .traces{position:absolute;inset:0;width:100%;height:100%;opacity:.85;pointer-events:none}
-.cover .phones{left:43%;pointer-events:none}
-.phoneBack{position:absolute;aspect-ratio:.477;height:142%;top:19%;left:33%;border-radius:17.4% / 8.4%;box-shadow:0 0 0 .8px #ece9ff72,5px 13px 30px #22094555,16px 9px 30px #22094530;overflow:hidden;transform:translateX(-50%) rotate(13deg);background:#f6f5ff}
-.phoneBack img{position:absolute;height:123.3%;width:auto;max-width:none;left:69.9%;top:-11.65%;transform:translateX(-50%)}
-.phoneBack.back1{left:55%;top:8%;height:137%}
-.phoneBack.back2{left:76%;top:0;height:132%}
-.cover1 .phoneBack{aspect-ratio:.475}
-.cover1 .phoneBack img{height:101.8%;top:-.7%;left:75.2%}
-.cover2 .phoneBack{aspect-ratio:.463}
-.cover0 .back2 img{height:127%;top:-13.5%;left:50%}
-.cover1 .phoneBack:not(.back0) img{height:139.6%;top:-19.8%;left:69%}
-.cover2 .phoneBack img{height:124%;top:-12%;left:70.5%}
-.cover2 .phoneBack.back1 img{height:139.8%;top:-19.8%;left:71%}
+/* Whole devices. Each gallery photo has its own rear view and side view.
+   Position the rear view inside the rounded frame using its measured bounds. */
+.cover .phones{
+ position:absolute;left:68%;top:50%;height:100%;max-height:37vw;aspect-ratio:1;
+ transform:translate(-50%,-50%);pointer-events:none
+}
+.phoneBack{
+ position:absolute;height:83%;aspect-ratio:var(--ratio);left:80%;top:51%;
+ transform:translate(-50%,-50%) rotate(11deg);
+ border-radius:18.5% / 8.85%;overflow:hidden;
+ box-shadow:-2px 3px 6px #150a3224,-10px 14px 23px #1b0c4936,0 0 0 .5px #261a4321
+}
+.phoneBack.back1{height:82%;left:50%;top:48%;transform:translate(-50%,-50%)}
+.phoneBack.back2{height:80%;left:20%;top:51%;transform:translate(-50%,-50%) rotate(-11deg)}
+.phoneBack img{position:absolute;top:var(--y);left:var(--x);width:var(--scale);height:auto;max-width:none}
+.cover0 .back0{--ratio:458/965;--scale:262.009%;--x:-60.044%;--y:-12.124%}
+.cover0 .back1{--ratio:462/972;--scale:259.740%;--x:-59.091%;--y:-11.626%}
+.cover0 .back2{--ratio:451/955;--scale:266.075%;--x:-82.483%;--y:-12.775%}
+.cover1 .back0{--ratio:558/1177;--scale:215.054%;--x:-38.172%;--y:-0.935%}
+.cover1 .back1{--ratio:272/573;--scale:294.118%;--x:-77.206%;--y:-19.721%}
+.cover1 .back2{--ratio:271/573;--scale:295.203%;--x:-77.860%;--y:-19.721%}
+.cover2 .back0{--ratio:459/968;--scale:261.438%;--x:-59.913%;--y:-11.880%}
+.cover2 .back1{--ratio:271/573;--scale:295.203%;--x:-76.753%;--y:-19.721%}
+.cover2 .back2{--ratio:462/974;--scale:259.740%;--x:-59.307%;--y:-11.602%}
+/* Keep the dark bevel of the blue Air inside the mask on small displays. */
+@media(max-width:800px){
+ .cover2 .back0 img{transform-origin:42% 50%;transform:scale(1.03,1.016)}
+ .cover1 .back0 img{transform-origin:41% 50%;transform:scale(1.012,1.006)}
+}
+@media(max-width:1020px) and (min-width:801px){
+ .cover .phones{left:65%;max-height:35vw}
+}
+@media(max-width:800px){
+ .cover .phones{left:69%;max-height:41vw}
+}
+@media(max-width:560px){
+ .cover .phones{left:74%;max-height:53vw}
+ .phoneBack.back2{display:none}
+ .phoneBack{height:85%;left:63%;top:52%;transform:translate(-50%,-50%) rotate(9deg)}
+ .phoneBack.back1{height:79%;left:37%;top:46%;transform:translate(-50%,-50%) rotate(-8deg)}
+}
+@media(max-width:359px){
+ .cover .phones{left:75%;max-height:50vw}
+}
 .coverText{position:absolute;left:var(--edge);top:45%;transform:translateY(-50%);pointer-events:none}
 .coverText h1{font-size:clamp(44px,5.2vw,72px);font-weight:660;line-height:1.01;letter-spacing:-.066em}
 .coverSpec{margin-top:12px;font-size:clamp(15px,1.5vw,20px);font-weight:480;color:#f1ebff;letter-spacing:-.015em}
@@ -964,6 +996,7 @@ nav .navlink:not(.active) svg{color:inherit}
 .coverArrows{bottom:22px;right:25px;gap:9px}
 .coverArrows .ib{background:white;color:var(--deep);width:44px;height:44px;border-radius:50%}
 .coverArrows svg{width:17px}
+@media(min-width:801px) and (max-width:1099px){.coverArrows{right:16px;bottom:16px}}
 .tiles.departments:not(.branches){gap:14px}
 .tiles.departments:not(.branches) .dept{background:linear-gradient(152deg,#f6f4fc,#eae6f7);padding:17px 0 0;gap:0;overflow:hidden;position:relative;height:clamp(150px,14.7vw,198px);border-radius:22px;align-items:center}
 .tiles.departments:not(.branches) .dept b{font-size:clamp(16px,1.43vw,20px);letter-spacing:-.04em;font-weight:630;z-index:1}
@@ -1002,9 +1035,6 @@ nav .navlink:not(.active) svg{color:inherit}
  .models button:not([aria-pressed=true]):not(:disabled):hover,.shopCard .quickConfig:hover{background:#eee8ff}
 }
 @media(max-width:1020px){
- .phoneBack{height:128%;left:30%}
- .phoneBack.back1{height:123%;left:53%}
- .phoneBack.back2{height:118%;left:75%}
  .coverText h1{font-size:clamp(33px,4.9vw,50px)}
  .tiles.departments:not(.branches){gap:9px}
  .tiles.departments:not(.branches) .dept{height:clamp(118px,14.5vw,155px);padding-top:12px;border-radius:17px}
@@ -1027,7 +1057,6 @@ nav .navlink:not(.active) svg{color:inherit}
  .coverCost{margin:18px 0}
  .coverCost small{display:block;margin:4px 0 0}
  .coverArrows{display:none}
- .cover .phones{left:40%}
  .coverText h1 span{display:block}
  .coverDots{bottom:3px}
  .coverDots button{height:36px}
@@ -1055,10 +1084,6 @@ nav .navlink:not(.active) svg{color:inherit}
  .coverCost small{font-size:12px;margin-top:2px}
  .coverText .pill{min-height:41px;padding:0 15px 0 17px;gap:10px;font-size:14px}
  .coverText .pill svg{width:16px}
- .cover .phones{left:43%}
- .phoneBack.back2{display:none}
- .phoneBack{height:108%;left:43%;top:26%;transform:translateX(-50%) rotate(12deg)}
- .phoneBack.back1{height:106%;left:78%;top:10%}
  .coverDots{bottom:0}
  .coverDots button{height:34px;width:24px}
  .coverDots button:before{width:6px;height:6px}
@@ -1076,8 +1101,6 @@ nav .navlink:not(.active) svg{color:inherit}
  :root:not([data-look]) .bar .mobile .ib{width:32px}
  :root:not([data-look]) .bar .logo{font-size:17px}
  :root:not([data-look]) .bar .mobile{gap:1px}
- .phoneBack{left:45%}
- .phoneBack.back1{left:80%}
  .departments+.services a,.departments+.services a.finderLink{gap:4px}
  .departments+.services b{font-size:12px}
  .departments+.services a svg{width:18px}
@@ -1085,10 +1108,10 @@ nav .navlink:not(.active) svg{color:inherit}
  :root:not([data-look]) .shopCard .quickConfig{gap:3px}
 }
 @media(prefers-reduced-motion:no-preference){
- @keyframes bringIn{from{opacity:.3;translate:4% 8%}to{opacity:1;translate:0 0}}
+ @keyframes bringIn{from{opacity:0;translate:0 3%}to{opacity:1;translate:0 0}}
  .cover .phoneBack{animation:bringIn .42s cubic-bezier(.2,.7,.3,1) backwards}
- .cover .back1{animation-delay:.045s}
- .cover .back2{animation-delay:.09s}
+ .cover .back1{animation-delay:.035s}
+ .cover .back2{animation-delay:.07s}
  .coverText{animation:unveilText .3s ease}
  @keyframes unveilText{from{opacity:.5}to{opacity:1}}
  .departments .dept>span{transition:transform .24s}
@@ -1427,8 +1450,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  :root[data-short] .coverCost{margin:7px 0;font-size:20px}
  :root[data-short] .coverCost small{margin-top:1px;font-size:12px}
  :root[data-short] .cover .coverText .pill{min-height:44px;gap:9px;padding-inline:15px;font-size:14px}
- :root[data-short] .cover .phoneBack{top:22%;height:119%;left:44%}
- :root[data-short] .cover .phoneBack.back1{top:6%;height:118%;left:81%}
  :root[data-short] .cover .foil{left:1%;width:118%}
  :root[data-short] .coverDots{bottom:0}
  :root[data-short] .coverDots button{height:36px}
@@ -1445,8 +1466,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  :root[data-short] .cover .coverText .pill{padding-inline:12px}
  :root[data-short] .coverText h1,:root[data-short] .cover1 .coverText h1{font-size:26px}
  :root[data-short] .coverSpec{font-size:12px}
- :root[data-short] .cover .phoneBack{left:48%;height:108%}
- :root[data-short] .cover .phoneBack.back1{left:85%;height:107%}
 }
 @media(max-width:800px) and (max-height:480px){
  :root{--nav-height:calc(49px + var(--safe-bottom))}
@@ -1465,8 +1484,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  :root[data-short=small] .coverText{top:42%}
  :root[data-short=small] .coverCost{font-size:18px}
  :root[data-short=small] .coverText .coverSpec{font-size:12px}
- :root[data-short=small] .cover .phoneBack{height:112%;top:22%;left:47%}
- :root[data-short=small] .cover .phoneBack.back1{height:110%;top:6%;left:84%}
  :root[data-short=small] .coverDots{bottom:0}
  :root[data-short=small] body[data-page=home] .tiles.departments:not(.branches) .dept:nth-child(n){height:clamp(70px,calc(calc(43 * var(--store-vh,1svh)) - 171px),84px)}
  :root[data-short=small]:not([data-look]) .heading.catHead{margin:3px 0}
@@ -1498,7 +1515,6 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tiles.departments:not(.branches) .deptAirPods img{transform:scale(1.09)}
 .tiles.departments:not(.branches) .deptused img{transform:translateY(1%) scale(1.06)}
 :root:not([data-look]) .coverText{max-width:47%}
-.cover .phoneBack{box-shadow:0 0 0 .65px #ffffff88,4px 12px 25px #26076038}
 .productActions,.bodyTabs,.figureLegend{display:flex;align-items:center}
 .productActions{margin-top:13px;gap:8px}
 .productActions button{border:1px solid #e3dff0;min-height:44px;border-radius:13px;padding:6px 13px;font-size:14px;line-height:1.24;color:#423b53;font-weight:550}

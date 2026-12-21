@@ -354,11 +354,29 @@ const covers=[
  ['iphone-17','Lavender','Sage','Mist Blue'],
  ['iphone-air','Blue','Gold','Black']
 ]
+function coverVariants(index){
+ const [slug,...finishes]=covers[index],p=product(slug)
+ return {p,phones:finishes.map(c=>p.variants.find(v=>v.color===c)),photo:index===0?1:2}
+}
+// Fetch only the next visible finishes while the carousel is running.
+const warmedCovers=new Set()
+function warmNextCover(){
+ if(navigator.connection?.saveData||location.protocol==='file:')return
+ const {p,phones,photo}=coverVariants((slide+1)%covers.length)
+ for(const v of phones.slice(0,innerWidth<=560?2:3)){
+  const src=asset(photos(p,v)[photo])
+  if(warmedCovers.has(src))continue
+  warmedCovers.add(src)
+  const preload=new Image()
+  preload.fetchPriority='low'
+  preload.onerror=()=>warmedCovers.delete(src)
+  preload.src=src
+ }
+}
 function cover(){
- const [slug,...finishes]=covers[slide],p=product(slug)
- const phones=finishes.map(c=>p.variants.find(v=>v.color===c))
+ const {p,phones,photo}=coverVariants(slide)
  const v=phones[0],target=linkP(p,v)
- const image=(x,i)=>`<div class="phoneBack back${i}">${img(p,x,slide===0?1:2).replace('<img ',i===2?'<img loading="lazy" fetchpriority="low" ':'<img fetchpriority="high" ')}</div>`
+ const image=(x,i)=>`<div class="phoneBack back${i}">${img(p,x,photo).replace('<img ',i===2?'<img loading="lazy" fetchpriority="low" ':'<img fetchpriority="high" ')}</div>`
  const title='iPhone <span>'+E(p.name.slice(7))+'</span>'
  return `<div class="cover cover${slide}">
  <svg class="foil" aria-hidden="true" viewBox="0 0 1000 450" preserveAspectRatio="none" stroke="none">
@@ -825,9 +843,11 @@ function canRotate(){
 }
 function scheduleRotation(){
  clearTimeout(rotationTimer)
- if(canRotate())rotationTimer=setTimeout(()=>{
+ if(!canRotate())return
+ rotationTimer=setTimeout(()=>{
   if(canRotate())showSlide((slide+1)%covers.length)
  },slideDelay)
+ warmNextCover()
 }
 function setRotationPaused(paused){
  rotationPaused=paused

@@ -1483,3 +1483,109 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
  .quickFoot button.pill{min-height:46px}
  dialog .heading h3{font-size:clamp(19px,5vw,22px)}
 }
+/* Salim — products, comparison and saved selections */
+:root:not([data-look]) .grid .shopCard .visual{background:linear-gradient(153deg,#faf9fd 8%,#f0eef8);border:1px solid #eeebf6}
+:root:not([data-look]) .grid .shopCard .cardTools .ib{background:#fff;border:1px solid #efecf8}
+:root:not([data-look]) .grid .shopCard .cardTools .compareBtn[aria-pressed=true]{background:var(--accent);color:white}
+:root:not([data-look]) .grid .shopCard .cardTools .liked{background:var(--lilac)}
+.grid .shopCard .visual img{max-width:100%;max-height:100%}
+.grid .shopCard .cardLink h3{font-size:clamp(16px,1.36vw,20px);line-height:1.25}
+.grid .shopCard .method.preferred b{font-variant-numeric:tabular-nums}
+.grid .shopCard .method:not(.preferred){font-size:13px}
+.tiles.departments:not(.branches) .deptiPhone img{transform:scale(1.14)}
+.tiles.departments:not(.branches) .deptMacBook img{transform:translateY(4%) scale(1.36)}
+.tiles.departments:not(.branches) .deptiPad img,.tiles.departments:not(.branches) .deptWatch img{transform:scale(1.07)}
+.tiles.departments:not(.branches) .deptAirPods img{transform:scale(1.09)}
+.tiles.departments:not(.branches) .deptused img{transform:translateY(1%) scale(1.06)}
+:root:not([data-look]) .coverText{max-width:47%}
+.cover .phoneBack{box-shadow:0 0 0 .65px #ffffff88,4px 12px 25px #26076038}
+.productActions,.bodyTabs,.figureLegend{display:flex;align-items:center}
+.productActions{margin-top:13px;gap:8px}
+.productActions button{border:1px solid #e3dff0;min-height:44px;border-radius:13px;padding:6px 13px;font-size:14px;line-height:1.24;color:#423b53;font-weight:550}
+.productActions button[aria-pressed=true]{background:var(--lilac);color:var(--deep);border-color:#dacffa}
+.productActions svg{width:18px;height:18px;color:var(--accent);stroke-width:1.85}
+.bodyPicker{justify-content:space-between;font-weight:540;margin:0 0 14px;gap:12px;font-size:14px}
+.bodyPicker select{max-width:66%;padding:10px 7px;background:white}
+.bodyView{padding:16px 0;margin:16px 0;border-block:1px solid var(--line);text-align:center}
+#bodyPreview .bodyView{margin-bottom:0;padding-bottom:0;border-bottom:0}
+.bodyTabs{max-width:380px;margin:auto;justify-content:center;gap:3px;padding:3px;border-radius:15px;background:#f3f2f7}
+.bodyTabs button{flex:1;min-height:44px;border-radius:12px;font-size:14px;letter-spacing:-.02em;font-weight:550;color:#50495e}
+.bodyTabs button[aria-pressed=true]{background:#fff;color:var(--deep);box-shadow:0 1px 3px #28134215}
+.drawing{display:flex;align-items:end;justify-content:center;gap:7%;height:clamp(156px,30dvh,244px);width:clamp(156px,30dvh,244px);margin:10px auto 17px;position:relative}
+.drawing:after{content:'';position:absolute;bottom:-1px;left:-5%;right:-5%;height:1px;background:var(--line)}
+.outlinePhone{position:relative;height:var(--height);width:var(--width);border-radius:16% / 7.7%;background:radial-gradient(ellipse 86% 72% at 108% 19%,#301582 20%,transparent 73%),linear-gradient(144deg,#6d37f1,#c9b5ff 55%,#5120bf 56%,#37167f);box-shadow:inset 0 0 0 1px #777280,inset 0 0 0 4px #231e38,0 4px 9px #25105316}
+.outlinePhone+.outlinePhone{background:radial-gradient(ellipse 86% 72% at -6% 86%,#524067,transparent 73%),linear-gradient(144deg,#372e51,#e2dcef 48%,#b2acbe 49%,#494456)}
+.outlinePhone i{position:absolute;left:34%;width:32%;top:5%;height:4%;background:#211d31;border-radius:50px}
+[data-view=over] .outlinePhone{position:absolute;bottom:0;background:#6949ef0d;border:2px solid #673cde;box-shadow:none}
+[data-view=over] .outlinePhone+.outlinePhone{border:2px dashed #504b60;background:#25203b08}
+[data-view=over] .outlinePhone i,[data-view=edge] .outlinePhone i{display:none}
+[data-view=edge] .outlinePhone{width:var(--edge);border-radius:4px;box-shadow:inset 0 0 0 1px #4a326b63;background:linear-gradient(90deg,#7c52dc,#dccaff 62%,#6944b1)}
+[data-view=edge] .outlinePhone+.outlinePhone{background:linear-gradient(90deg,#686474,#f1f0f5 62%,#625e6b)}
+.figureLegend{margin:auto;gap:8px;max-width:500px;align-items:stretch}
+.figureLegend>div{flex:1;min-width:0}
+.figureLegend b{font-size:15px;font-weight:630;letter-spacing:-.035em}
+.figureLegend>div:first-child b{color:var(--deep)}
+.figureLegend span,.figureLegend a,.dimensionsNote{font-size:13px;color:#5e596e;line-height:1.4}
+.figureLegend span{display:block;margin-top:4px}
+.figureLegend a{gap:1px;min-height:40px;color:var(--deep)}
+.figureLegend svg{width:14px}
+.dimensionsNote{margin:4px auto 12px;max-width:425px}
+.sizeDelta,.watchForm{background:var(--soft);border-radius:16px;padding:14px;font-size:15px;line-height:1.5}
+.sizeDelta{margin:auto;max-width:500px;text-align:left}
+.cheaper{margin-top:12px}
+.cheaper summary{font-weight:570;min-height:44px}
+.cheaper a,.budgetPlan a,.priceList a,#curate label{display:flex;align-items:center;justify-content:start;gap:10px;min-height:62px;text-align:left;padding:10px 0;font-size:15px;line-height:1.3;border-bottom:1px solid var(--line)}
+.cheaper a svg,.budgetPlan a strong{margin-left:auto}
+.cheaper .budgetLink{min-height:44px;color:var(--deep);font-weight:550;border:none}
+.cheaper img,.budgetPlan img,.priceList img,#curate img{width:48px;height:55px;flex:none;mix-blend-mode:multiply}
+.cheaper small,.budgetPlan small,.priceList small,#curate small{display:block;color:var(--muted);margin:3px 0;font-size:13px}
+.budgetPlan{margin:14px auto;border-radius:18px;padding:17px;background:#f8f7fc}
+.budgetPlan h3,.priceList h3{font-size:19px}
+.budgetPlan a:last-child{border:0}
+.budgetPlan a strong{white-space:nowrap;font-size:15px}
+#curate button,.watchForm button{margin-top:15px;width:100%;min-height:48px}
+#curate input{margin:0;width:20px;height:20px}
+#curate button{position:sticky;bottom:0}
+.watchForm p{color:var(--muted);margin:6px 0 12px}
+.priceList{margin:20px 0 26px;padding:18px;border:1px solid var(--line);border-radius:20px}
+.priceList>div{display:flex;gap:6px;align-items:center;border-bottom:1px solid var(--line)}
+.priceList>div:last-child{border:0}
+.priceList a{flex:1;border:none}
+.priceList em{font-style:normal;color:#206047;font-weight:590;font-size:14px}
+.priceNotice{background:#f3efff;border-radius:16px;margin-top:14px;padding:14px 16px;text-align:left;color:var(--deep);width:100%;font-size:15px;font-weight:550}
+.priceNotice svg:last-child{margin-left:auto}
+.storeEntry{width:100%;max-height:clamp(135px,24vh,275px);border-radius:19px;object-fit:cover;object-position:center 53%;margin-top:12px}
+.routeBox{background:#f7f6fc}
+.routeBox .routeActions a{min-height:44px}
+.showroom .arrival{font-size:14px;max-width:380px}
+@media(max-width:800px){
+ .productActions button{padding-inline:10px;min-height:44px;font-size:14px}
+ .grid .shopCard .cardLink h3{font-size:clamp(15px,4vw,18px)}
+ .productActions button:last-child{flex:1}
+ .productActions button:only-child{flex:none}
+ .grid .shopCard .visual img{max-height:100%}
+ .bodyTabs button{font-size:13px}
+ .priceList{padding:14px}
+ .budgetPlan{padding:12px}
+ .figureLegend span{font-size:12px}
+}
+@media(max-width:370px){
+ .productActions button,.figureLegend b,.budgetPlan a{font-size:13px}
+ .productActions button{padding-inline:7px;gap:4px}
+ .priceList img,.budgetPlan img,#curate img{width:36px;height:44px}
+ .figureLegend span{font-size:11px}
+ .bodyPicker select{font-size:14px}
+ .bodyTabs button{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .outlinePhone{animation:bodyIn .2s ease-out}
+ @keyframes bodyIn{from{opacity:.55;translate:0 4px}}
+}
+@media(hover:hover) and (pointer:fine){
+ .productActions button:hover,.priceList a:hover,.budgetPlan a:hover,.cheaper a:hover{color:var(--deep);background:var(--lilac)}
+}
+dialog:has(#bodyPreview){padding:16px 18px;max-height:94dvh}
+dialog:has(#bodyPreview) .heading{margin-bottom:10px}
+#bodyPreview .bodyView{margin-top:10px;padding-top:10px}
+#bodyPreview .drawing{width:clamp(130px,24dvh,205px);height:clamp(130px,24dvh,205px);margin:7px auto 12px}
+#bodyPreview .sizeDelta{line-height:1.35;padding:10px 12px}

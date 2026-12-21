@@ -336,7 +336,7 @@ function cover(){
  <div class="coverText"><h1>${title}</h1><div class="coverSpec">${E(v.storage)} · ${E(v.sim)}</div>
  <div class="coverCost">${money(pay(v))}<small>${mode?'картой +15%':'наличными'}</small></div>
  <a href="${target}" class="pill" aria-label="Выбрать ${p.name}">Выбрать ${I('next')}</a></div>
- <div class="coverDots">${covers.map(([slug],i)=>`<button type="button" aria-pressed="${slide===i}" data-a="slide:${i}" aria-label="${E(product(slug).name)}"></button>`).join('')}</div>
+ <div class="coverDots">${covers.map(([slug],i)=>`<button type="button" aria-pressed="${slide===i}" data-a="slide:${i}" aria-label="${E(product(slug).name)}"></button>`).join('')}${rotationButton()}</div>
  <div class="coverArrows">${icon('slide:'+((slide+2)%3),'left','Предыдущая модель')}${icon('slide:'+((slide+1)%3),'right','Следующая модель')}</div></div>`
 }
 function departments(){
@@ -602,6 +602,64 @@ ${options('sim','Связь',values('sim').sort().reverse())}
  <details><summary>Характеристики</summary>${[['Модель',p.name],['Цвет',v.label],[storageTitle,v.storage],['Тип SIM',v.sim],...p.specs].filter(a=>a[1]).map(([k,t])=>`<div class="row spec">${k}<b>${E(t)}</b></div>`).join('')}</details>${warranty}</section></div>`
 }
 const fullMotion=matchMedia('(prefers-reduced-motion: no-preference)')
+const slideDelay=3500
+let rotationTimer,rotationPaused=!fullMotion.matches,heroVisible=false,heroHeld=false
+function rotationButton(){
+ const title=rotationPaused?'Включить автопрокрутку':'Остановить автопрокрутку'
+ const path=rotationPaused?'M6 4L19 12L6 20Z':'M6 4H10V20H6ZM14 4H18V20H14Z'
+ return btn('rotation',`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${path}"/></svg>`,title,'rotation')
+}
+function showSlide(index){
+ slide=index
+ $('#hero').innerHTML=banner()
+ scheduleRotation()
+}
+function canRotate(){
+ const hero=$('#hero')
+ return heroVisible&&hero&&!rotationPaused&&!heroHeld&&!document.hidden&&!dlg.open&&
+  !hero.querySelector(':focus-visible')
+}
+function scheduleRotation(){
+ clearTimeout(rotationTimer)
+ if(canRotate())rotationTimer=setTimeout(()=>{
+  if(canRotate())showSlide((slide+1)%covers.length)
+ },slideDelay)
+}
+function setRotationPaused(paused){
+ rotationPaused=paused
+ const control=$('#hero .rotation')
+ if(control){
+  const keyboard=control.matches(':focus-visible')
+  control.outerHTML=rotationButton()
+  if(keyboard)$('#hero .rotation').focus({preventScroll:true})
+ }
+ scheduleRotation()
+}
+const heroObserver=new IntersectionObserver(entries=>{
+ const last=entries[entries.length-1]
+ if(last.target!==$('#hero'))return
+ heroVisible=last.intersectionRatio>=0.35
+ scheduleRotation()
+},{threshold:0.35})
+function watchHero(){
+ heroObserver.disconnect()
+ heroVisible=heroHeld=false
+ clearTimeout(rotationTimer)
+ const hero=$('#hero')
+ if(!hero||designLook)return
+ heroObserver.observe(hero)
+ hero.addEventListener('pointerdown',()=>{heroHeld=true;clearTimeout(rotationTimer)})
+ hero.addEventListener('focusin',scheduleRotation)
+ hero.addEventListener('focusout',scheduleRotation)
+}
+function releaseHero(){
+ if(heroHeld){heroHeld=false;scheduleRotation()}
+}
+window.addEventListener('pointerup',releaseHero,true)
+window.addEventListener('pointercancel',releaseHero,true)
+document.addEventListener('visibilitychange',()=>{heroHeld=false;scheduleRotation()})
+dlg.addEventListener('close',scheduleRotation)
+fullMotion.addEventListener('change',()=>setRotationPaused(!fullMotion.matches))
 function motion(el,frames,duration){
  if(!el?.animate)return
  const fade=!fullMotion.matches
@@ -1006,6 +1064,7 @@ function render(reset=false){
  if(demo&&route==="item"&&p){current=p;variant=p.variants.find(x=>x.id===id)||cheapest(p)}
  header()
  main.innerHTML=route==='shared'?sharedCart(k):route==='trade'?tradePage(k):route==='used'?usedPage(k):route==='manage'&&demo?management(k,id):route==='bundle'?bundle():route==='pick'?picker():route==='compare'?comparison(k,id):route==='item'?productPage(p,id):route==='cart'?basket():route==='favorites'?(favs.length?back('Главная')+'<h2>Избранное</h2>'+grid(favs.map(find).filter(Boolean).map(({p,v})=>({...p,chosen:v}))):empty('В избранном пока пусто')):route==='support'?back('Главная')+'<h2>Контакты</h2>'+contacts:route==='catalog'||route==='search'?catalog(route==='catalog'&&groups.includes(k)?k:'',id):home()
+ watchHero()
  const chosen=$('.models [aria-pressed=true]')
  if(chosen)chosen.parentElement.scrollLeft=chosen.offsetLeft-(chosen.parentElement.clientWidth-chosen.offsetWidth)/2
  syncCompare();syncBack()
@@ -1155,9 +1214,10 @@ document.addEventListener('click',async e=>{
   document.querySelectorAll('article>a')[old]?.focus({preventScroll:true})
   break
  }
+ case 'rotation':setRotationPaused(!rotationPaused);break
  case 'slide':{
   const keyboard=e.detail===0
-  tapFeedback();slide=+k;$('#hero').innerHTML=banner()
+  tapFeedback();showSlide(+k)
   if(keyboard)$('.coverDots [aria-pressed=true]')?.focus({preventScroll:true})
   break
  }
@@ -1244,7 +1304,7 @@ main.addEventListener('touchend',e=>{
  const step=dx<0?1:-1
  const area=e.target.closest('.shopCard .visual')
  if(area){cardPhoto(area,step);return}
- if(e.target.closest('#hero .banner,#hero .cover')){slide=(slide+step+3)%3;$('#hero').innerHTML=banner()}
+ if(e.target.closest('#hero .banner,#hero .cover'))showSlide((slide+step+covers.length)%covers.length)
  if(e.target.closest('.large')){let l=photos(current,variant).length;showPhoto((photo+step+l)%l,step)}
 },{passive:true})
 dlg.addEventListener('cancel',e=>{

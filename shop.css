@@ -956,6 +956,10 @@ nav .navlink:not(.active) svg{color:inherit}
 .coverDots button:before{content:"";border-radius:10px;background:#ffffff85;width:7px;height:7px}
 .coverDots button[aria-pressed=true]{width:42px}
 .coverDots button[aria-pressed=true]:before{width:26px;background:white}
+.coverDots .rotation{width:36px;color:white}
+.coverDots .rotation:before{content:none}
+.coverDots .rotation svg{width:17px;height:17px;fill:currentColor;stroke:none}
+.coverDots button:focus-visible{outline:2px solid white;outline-offset:-2px;border-radius:10px}
 .coverArrows{bottom:22px;right:25px;gap:9px}
 .coverArrows .ib{background:white;color:var(--deep);width:44px;height:44px;border-radius:50%}
 .coverArrows svg{width:17px}

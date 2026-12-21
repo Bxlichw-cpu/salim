@@ -1,3 +1,4 @@
+const designLook=Number(new URLSearchParams(location.search).get('look'))||1
 const $=s=>document.querySelector(s), main=$('main'), dlg=$('dialog')
 const icons={
  bars:'M4 18V9a1 1 0 0 1 1-1h1a1 1 0 0 1 1 1v9H4ZM11 18V4h3v14zM18 18v-6h3v6zM3 21h19',
@@ -301,7 +302,13 @@ const services=()=>`<div class="services">
  <a href="#bundle">${I('kit')}<span><b>Комплект</b><small>iPhone и аксессуар</small></span></a>
  </div>`
 function home(){
- return `<section id="hero">${banner()}</section>${services()}<div class="row heading catHead"><h2>Каталог</h2><button data-a="pickup">${I('pin')}Как добраться</button></div>${cats()}${recentSection()}<div class="row heading"><h2>iPhone</h2><a href="#catalog/iPhone">Все серии ${I('right')}</a></div>${grid(['iphone-18-pro','iphone-17','iphone-17-pro','iphone-air'].map(product))}${showroom()}`
+ const family=grid(['iphone-18-pro','iphone-17','iphone-17-pro','iphone-air'].map(product))
+ const categories=`<div class="row heading catHead"><h2>Каталог</h2><button data-a="pickup">${I('pin')}Как добраться</button></div>${cats()}`
+ if(designLook===2)return `<section id="hero" class="catalogHero"><div><span>IPHONE BY SALIM · МОСКВА</span><h1>Выберите устройство</h1><p>iPhone, MacBook, iPad и аксессуары</p><a class="pill" href="#catalog">Перейти в каталог ${I('right')}</a></div></section>${categories}<div class="row heading"><h2>Модели iPhone</h2><a href="#catalog/iPhone">Все модели ${I('right')}</a></div>${family}${services()}${showroom()}`
+ if(designLook===3)return `<section id="hero">${banner()}</section><section class="finderRibbon"><span>НАЙТИ СВОЮ МОДЕЛЬ</span><a href="#pick">Подобрать iPhone по бюджету, памяти и SIM ${I('right')}</a></section><div class="row heading"><h2>Популярные модели</h2><a href="#catalog/iPhone">Сравнить линейки ${I('right')}</a></div>${family}${categories}${services()}${showroom()}`
+ if(designLook===4)return `<section id="hero" class="locationHero"><div><span>ЖДЁМ В ГОСТИ</span><h1>Магазин у Горбушки</h1><p>ТЦ «Горбушкин двор» · павильон VIP‑39</p><div>${btn('pickup',I('pin')+'Проложить маршрут','Узнать маршрут','pill')}<a href="https://t.me/iphonesalim/77" target="_blank" rel="noopener noreferrer">Видео дороги ${I('right')}</a></div></div><img src="${asset('gorbushka.webp')}" alt="Здание ТЦ Горбушкин двор" fetchpriority="high" width="1060" height="706"></section>${realUsed}<div class="row heading"><h2>Каталог магазина</h2><a href="#catalog">Новая техника ${I('right')}</a></div>${categories}${family}${services()}`
+ if(designLook===5)return `<section id="hero" class="flowHero"><span>ПОДБОР · ОБМЕН · КОМПЛЕКТ</span><h1>С чего начнём?</h1><p>Подберите телефон под свой бюджет или соберите корзину для обсуждения с Салимом.</p><div>${services()}</div></section><div class="row heading"><h2>Если уже знаете модель</h2><a href="#catalog">Весь каталог ${I('right')}</a></div>${family}${categories}<section class="quickHelp"><div><b>Нужна помощь с выбором?</b><p>Сравните две модели и сохраните подборку ссылкой.</p></div><a class="pill" href="#pick">Подобрать iPhone ${I('right')}</a></section>${showroom()}`
+ return `<section id="hero">${banner()}</section>${services()}<div class="row heading catHead"><h2>Каталог</h2><button data-a="pickup">${I('pin')}Как добраться</button></div>${cats()}${recentSection()}<div class="row heading"><h2>iPhone</h2><a href="#catalog/iPhone">Все серии ${I('right')}</a></div>${family}${showroom()}`
 }
 function seriesRows(family){
  const models=family.slice(2).map(product)

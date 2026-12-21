@@ -1,5 +1,8 @@
 const $=s=>document.querySelector(s), main=$('main'), dlg=$('dialog')
 const icons={
+ kit:'M12 2 2.8 7 12 12 21.2 7 12 2ZM2.8 7v10L12 22l9.2-5V7M12 12v10M7.4 4.5l9.2 5v4.2',
+ exchange:'M4.5 8a8.4 8.4 0 0 1 14.9-.5L21 10m0-6v6h-6M19.5 16a8.4 8.4 0 0 1-14.9.5L3 14m0 6v-6h6',
+ match:'M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0M17 17l4.5 4.5M7.6 11l2.5 2.4L14.5 9',
  tune:'M3 7h4m4 0h10M3 17h10m4 0h4M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
  plane:'M21 3 3 10l8 3 3 8z M11 13 21 3',
 pin:'M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
@@ -15,7 +18,7 @@ swap:'M3 8h17l-5-5M21 16H4l5 5',msg:'M21 11a9 9 0 0 1-12 9l-6 1 1-6a9 9 0 1 1 17
 trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
 check:'M4 12l5 5L20 6',menu:'M3 6h18M3 12h18M3 18h18',zoom:'M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5M7 10.5h7M10.5 7v7'}
 const I=n=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${icons[n]}"/></svg>`
-const logo=`<a href="#home" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#006ce7" d="M0 13Q0 0 13 0H31Q44 0 44 13V31Q44 44 31 44H13Q0 44 0 31Z"/><path fill="white" d="M34 9H19C8 9 5 21 15 24L25 27Q28 28 24 30H12L8 36H24C36 36 39 24 28 21L18 18Q15 17 19 15H30Z"/><path fill="#a6ddff" d="M9 16Q9 22 20 25.5L25 27 15 24Q7 22 9 16M34.7 29Q34.7 23 24 19.8L18 18 28 21Q36 23 34.7 29"/></svg><span>iPhone <em>by</em> Salim</span></a>`
+const logo=`<a href="#home" class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44" aria-hidden="true"><path fill="#7039e9" d="M0 13Q0 0 13 0H31Q44 0 44 13V31Q44 44 31 44H13Q0 44 0 31Z"/><path fill="white" d="M34 9H19C8 9 5 21 15 24L25 27Q28 28 24 30H12L8 36H24C36 36 39 24 28 21L18 18Q15 17 19 15H30Z"/><path fill="#d9caff" d="M9 16Q9 22 20 25.5L25 27 15 24Q7 22 9 16M34.7 29Q34.7 23 24 19.8L18 18 28 21Q36 23 34.7 29"/></svg><span>iPhone <em>by</em> Salim</span></a>`
 const E=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const money=n=>n.toLocaleString('ru-RU')+' ₽'
 const product=k=>db.find(p=>p.slug===k),groups=[...new Set(db.map(p=>p.group))]
@@ -52,11 +55,10 @@ function header(){
  const heart=link('favorites','heart','Избранное',favs.length),bag=link('cart','bag','Корзина',count)
  $('header').innerHTML=`${demo?`<div class="sandbox"><div class="wrap"><a href="${page()==='item'&&current?'#manage/prices/'+variant.id:'#manage'}">${I('grid')}Управление · демо</a><a href="${E(exitHref)}">Выйти ${I('close')}</a></div></div>`:''}<div class="top"><div class="wrap row"><button data-a="pickup">${I('pin')} Москва<span> · Горбушка</span></button><div class="fill"></div><button data-a="delivery">Доставка и оплата</button><button data-a="tradeinfo">Trade-In</button><button data-a="contacts">Контакты</button><a href="tel:+79800901623">${I('phone')} +7 980 090-16-23</a></div></div>
 
- <div class="bar wrap row">${icon('menu','menu','Меню','mobileMenu')}${logo}<a href="#catalog" class="catalogBtn">${I('grid')}Каталог</a>
- <form id="search" role="search">${I('search')}<input id="query" type="search" autocomplete="off" aria-label="Поиск" placeholder="Поиск" value="${E(term)}"><div id="suggest"></div></form>
- <div class="desk row">${heart}${bag}</div><div class="mobile"><button class="town" data-a="pickup">${I('plane')}Москва</button><a class="ib call" aria-label="Позвонить Салиму" href="tel:+79800901623">${I('phone')}</a>${icon('contacts','msg','Контакты')}</div></div>
- <div class="belt"><div class="wrap"><a href="#catalog">Все товары</a>${Object.entries(titles).map(([k,t])=>`<a href="#${k==='used'?k:'catalog/'+k}">${t}</a>`).join('')}<a href="#trade">Trade-In</a><a href="#bundle">Комплекты</a></div></div>`
- $('nav').innerHTML=link('home','home','Главная')+link('catalog','grid','Каталог')+bag+heart+link('support','msg','Связь')
+ <div class="bar wrap row">${logo}<a href="#catalog" class="catalogBtn">${I('grid')}Каталог</a>
+ <form id="search" role="search">${I('search')}<input id="query" type="search" autocomplete="off" aria-label="Поиск" placeholder="Найти в каталоге" value="${E(term)}"><div id="suggest"></div></form>
+ <div class="desk row">${heart}${bag}</div><div class="mobile"><button class="town" data-a="pickup">${I('pin')}<span>Москва<small>Горбушка</small></span></button><a class="ib call" aria-label="Позвонить Салиму" href="tel:+79800901623">${I('phone')}</a>${icon('menu','menu','Меню','mobileMenu')}</div></div>`
+ $('nav').innerHTML=link('home','home','Главная')+link('catalog','grid','Каталог')+heart+bag+link('support','msg','Связь')
  $('footer').innerHTML=`<div class="row">${logo}<div class="fill"></div><button data-a="delivery">Доставка и оплата</button><button data-a="contacts">Контакты</button></div><p>Цены для демонстрации. Уточните стоимость и наличие перед покупкой.</p><a class="managerLink" href="${demoHref}">Демо управления</a>`
 }
 const heart=(p,v)=>icon('fav:'+v.id,'heart',favs.includes(v.id)?'Убрать из избранного':'В избранное',favs.includes(v.id)?'liked':'')
@@ -69,7 +71,7 @@ const colors=p=>[...new Map(p.variants.map(v=>[v.color,v])).values()]
 function card(p){
  let v=p.chosen||cheapest(p)
  const direct=p.chosen||p.variants.length===1
- return `<article class="shopCard" data-group="${p.group}">${heart(p,v)}${p.chosen&&v.sim?'<span class="simFlag">'+E(v.sim)+'</span>':''}<a href="${linkP(p,p.chosen)}"><div class="visual">${img(p,v)}</div><div class="dots">${(p.chosen?[v]:colors(p)).filter(x=>x.color).map(swatch).join('')}</div><h3>${E(p.name)}</h3>${p.chosen&&desc(v)?`<div class="variant">${v.sim?[v.label,v.storage].filter(Boolean).map(E).join('<br>'):E(desc(v))}</div>`:''}<strong>${!p.chosen&&p.variants.length>1?'<small>от </small>':''}${money(pay(v))}</strong><span class="cardPay">${paymentLabel()}</span>${direct?'':'<span class="selectItem">Выбрать</span>'}</a>${direct?btn('buyNow:'+v.id,cart[v.id]?'В корзине':'В корзину',(cart[v.id]?'Открыть корзину с ':'В корзину ')+p.name+' '+desc(v),'selectItem'):''}</article>`
+ return `<article class="shopCard" data-group="${p.group}">${heart(p,v)}<a href="${linkP(p,p.chosen)}"><div class="visual">${img(p,v)}</div><div class="dots">${(p.chosen?[v]:colors(p)).filter(x=>x.color).map(swatch).join('')}</div><h3>${E(p.name)}</h3>${p.chosen&&desc(v)?`<div class="variant">${v.sim?`${E(v.label)}<span class="simLine">${E(v.storage)} · ${E(v.sim)}</span>`:E(desc(v))}</div>`:''}<strong>${!p.chosen&&p.variants.length>1?'<small>от </small>':''}${money(pay(v))}</strong><span class="cardPay">${paymentLabel()}</span>${direct?'':'<span class="selectItem">Выбрать</span>'}</a>${direct?btn('buyNow:'+v.id,cart[v.id]?'В корзине':'В корзину',(cart[v.id]?'Открыть корзину с ':'В корзину ')+p.name+' '+desc(v),'selectItem'):''}</article>`
 }
 const grid=arr=>`<div class="grid">${arr.map(x=>x.preowned?usedCard(x.preowned):card(x)).join('')}</div>`
 // Only catalogue IDs are retained, separately for the store and its demo.
@@ -95,7 +97,7 @@ function refine(rows,values){
 function filterTools(rows){
  const count=Object.values(history.state?.facets||{}).filter(Boolean).length
  if(rows.length<2)return ''
- return `<div class="toolGroup">${count?btn('resetFacets','Сбросить','Сбросить фильтры','resetFacets'):''}${btn('facets',I('tune')+(count?`<b>${count}</b>`:''),'Фильтры','ib openFacets')}</div>`
+ return `<div class="toolGroup">${count?btn('resetFacets',I('close'),'Сбросить фильтры','resetFacets'):''}${btn('facets',I('tune')+'<span>Фильтры</span>'+(count?`<b>${count}</b>`:''),'Фильтры','ib openFacets')}</div>`
 }
 function filterPool(){
  const [,group,id]=location.hash.split('?')[0].split('/')
@@ -173,12 +175,22 @@ function listPage(rows){
  return grid(rows.slice(0,count))+(count<rows.length?`<div class="moreRows"><span>Показано ${count} из ${rows.length}</span>${btn('moreRows','Показать ещё','Показать ещё комплектации','secondary')}</div>`:'')
 }
 const rowPrice=p=>p.preowned?p.preowned.price:pay(p.chosen||cheapest(p))
-const heroData=[['iphone-17-pro','Cosmic Orange',1],['iphone-18-pro','Glacier',2],['iphone-air','Blue',2]]
+const heroData=[['iphone-17-pro','Silver',1],['iphone-18-pro','Glacier',2],['iphone-air','Blue',2]]
 function banner(){
  const [key,c,i]=heroData[slide],p=product(key),v=p.variants.find(x=>x.color===c)
- const second=slide===0?p.variants.find(x=>x.color==='Deep Blue'):null
- return `<div class="banner s${slide}"><div class="ribbon" aria-hidden="true"></div><div class="art" aria-hidden="true">${second?`<div class="device rear">${img(p,second,1)}</div>`:''}<div class="device front">${img(p,v,i)}</div></div><a class="heroLink" aria-label="Открыть ${p.name}" href="${linkP(p,v)}"></a>
- <div class="copy"><h1>${p.name.replace("iPhone ","iPhone<wbr> ").replace(" Pro","&nbsp;Pro")}</h1><div class="eyebrow">${v.storage} <span>·</span> ${v.sim}</div><p>${money(pay(v))}<small>${paymentLabel()}</small></p><a class="pill" href="${linkP(p,v)}">Выбрать</a></div>
+ return `<div class="banner s${slide}">
+ <svg class="silk" viewBox="0 0 840 480" preserveAspectRatio="none" aria-hidden="true">
+ <defs>
+ <linearGradient id="fold" x1="20%" y1="0%" x2="72%" y2="94%"><stop stop-color="#b79afa" stop-opacity="0"/><stop offset=".37" stop-color="#e5d5ff" stop-opacity=".92"/><stop offset=".61" stop-color="#a074fc" stop-opacity=".72"/><stop offset="1" stop-color="#461793" stop-opacity=".15"/></linearGradient>
+ <linearGradient id="shine" x1="12%" y1="14%" x2="94%" y2="81%"><stop stop-color="#efe6ff" stop-opacity="0"/><stop offset=".55" stop-color="white" stop-opacity=".88"/><stop offset="1" stop-color="white" stop-opacity=".05"/></linearGradient>
+ </defs>
+ <path fill="url(#fold)" d="M-30 500C410 479 63 61 485 93C650 106 795 249 915 63L941 318C650 413 584 153 379 229C186 302 407 502 45 530Z"/>
+ <path fill="url(#fold)" opacity=".8" d="M51 511C470 430 86 26 505 80C706 104 743 152 915 58L890 220C723 340 229 48 284 364Q293 502 51 511Z"/>
+ ${Array.from({length:20},(_,n)=>`<path d="M${n*6} 502 C${360+n*6} ${452-n*2} ${90+n*3} ${58+n*5} ${445+n*3} ${85+n*6} S 770 ${268+n*8} 925 ${25+n*11}" opacity="${.68-n*.025}" stroke="url(#shine)" stroke-width="1" fill="none"/>`).join('')}
+ </svg>
+ <div class="art" aria-hidden="true"><div class="device front">${img(p,v,i)}</div></div>
+ <a class="heroLink" aria-label="Открыть ${p.name}" href="${linkP(p,v)}"></a>
+ <div class="copy"><h1>${p.name.replace("iPhone ","iPhone<wbr> ").replace(" Pro","&nbsp;Pro")}</h1><div class="eyebrow">${v.storage} <span>·</span> ${v.sim}</div><p>${money(pay(v))}<small>${paymentLabel()}</small></p><a class="pill" href="${linkP(p,v)}">Выбрать ${I('right')}</a></div>
  <div class="pager">${heroData.map((_,i)=>btn('slide:'+i,'',product(heroData[i][0]).name,slide===i?'on':'')).join('')}</div>
  <div class="arrows">${icon('slide:'+((slide+2)%3),'left','Предыдущий баннер')}${icon('slide:'+((slide+1)%3),'right','Следующий баннер')}</div></div>`
 }
@@ -203,15 +215,15 @@ function tile(url,label,slug,color){
  return `<a href="#${url}"><span>${img(p,v)}</span><b>${E(label)}${related?`<small>от ${money(start)} · ${mode?'картой':'наличными'}</small>`:''}</b>${related?I('right'):''}</a>`
 }
 function cats(){
- return `<div class="tiles">${[['iPhone','iphone-17-pro','Deep Blue'],['MacBook','macbook-pro-14-m5'],['iPad','ipad-air-11','Purple'],['AirPods','airpods-pro-3'],['Watch','apple-watch-ultra-3'],['used','iphone-15','Green']].map(([g,p,c])=>tile(g==='used'?g:'catalog/'+g,titles[g],p,c)).join('')}</div>`
+ return `<div class="tiles">${[['iPhone','iphone-17-pro','Silver'],['MacBook','macbook-pro-14-m5'],['iPad','ipad-air-11','Purple'],['AirPods','airpods-pro-3'],['Watch','apple-watch-ultra-3'],['used','iphone-15','Green']].map(([g,p,c])=>tile(g==='used'?g:'catalog/'+g,titles[g],p,c)).join('')}</div>`
 }
 const services=()=>`<div class="services">
- <a href="#trade"><span><b>Trade-In</b>Оценить свой iPhone</span>${I('right')}<div>${img(product('iphone-17-pro'),product('iphone-17-pro').variants[0],1)}${img(product('iphone-16'),product('iphone-16').variants.find(v=>v.color==='Teal'),1)}</div></a>
- <a href="#bundle"><span><b>Комплект</b>Подобрать по бюджету</span>${I('right')}<div>${img(product('airpods-pro-3'))}${img(product('apple-watch-ultra-3'))}</div></a>
- <a href="#pick" class="finderLink"><span><b>Подбор iPhone</b>По цене, памяти и SIM</span>${I('right')}<div>${img(product('iphone-18-pro'),product('iphone-18-pro').variants.find(v=>v.color==='Glacier'),2)}</div></a>
+ <a href="#trade">${I('exchange')}<span><b>Trade-In</b><small>Оценить свой iPhone</small></span></a>
+ <a href="#pick" class="finderLink">${I('match')}<span><b>Подбор</b><small>По цене, памяти и SIM</small></span></a>
+ <a href="#bundle">${I('kit')}<span><b>Комплект</b><small>iPhone и аксессуар</small></span></a>
  </div>`
 function home(){
- return `<section id="hero">${banner()}</section>${cats()}${services()}${recentSection()}<div class="row heading"><h2>iPhone</h2><a href="#catalog/iPhone">Все серии ${I('right')}</a></div>${grid(['iphone-18-pro','iphone-17','iphone-17-pro','iphone-air'].map(product))}<button class="delivery" data-a="pickup">${I('pin')}Самовывоз · Горбушкин двор ${I('right')}</button>`
+ return `<section id="hero">${banner()}</section>${services()}<div class="row heading catHead"><h2>Каталог</h2><button data-a="pickup">${I('pin')}Как добраться</button></div>${cats()}${recentSection()}<div class="row heading"><h2>iPhone</h2><a href="#catalog/iPhone">Все серии ${I('right')}</a></div>${grid(['iphone-18-pro','iphone-17','iphone-17-pro','iphone-air'].map(product))}<button class="delivery" data-a="pickup">${I('pin')}Самовывоз · Горбушкин двор ${I('right')}</button>`
 }
 function seriesRows(family){
  const models=family.slice(2).map(product)
@@ -237,8 +249,12 @@ function catalog(g,id){
  const tools=family?filterTools(a):''
  if(family)a=refine(a,history.state?.facets||{})
  if(sort!=='default')a.sort((x,y)=>(rowPrice(x)-rowPrice(y))*(sort==='asc'?1:-1))
- return (g?crumbs([...path,['catalog/'+g,titles[g]]]):back('Каталог','catalog'))+`<div class="row heading"><h2>${g?E(family?.[1]||titles[g]):'Поиск'}</h2></div>`+
- (g?`<div class="familyNav">${[...branch,['all','Все модели']].map(([code,t])=>`<a href="#catalog/${g}/${code}" ${code===id?'aria-current="page"':''}>${E(t)}</a>`).join('')}</div>`:'')+`<div class="row sorter"><select aria-label="Сортировка" id="sort">${['По умолчанию','Сначала дешевле','Сначала дороже'].map((t,i)=>`<option value="${['default','asc','desc'][i]}" ${sort===['default','asc','desc'][i]?'selected':''}>${t}</option>`).join('')}</select>${tools}</div>`+
+ const headerText=g?E(family?.[1]||titles[g]):'Поиск'
+ const num=a.length,last=num%10,pl=num%100
+ const word=pl>=11&&pl<=14?'вариантов':last===1?'вариант':last>=2&&last<=4?'варианта':'вариантов'
+ const title=g?`<span class="seriesSelect">${headerText}${I('right')}<select id="chooseSeries" aria-label="Сменить серию ${E(titles[g])}">${[...branch,['all','Все модели']].map(([code,t])=>`<option value="${g}/${code}" ${code===id?'selected':''}>${E(t)}</option>`).join('')}</select></span>`:headerText
+ return (g?crumbs([...path,['catalog/'+g,titles[g]]]):back('Каталог','catalog'))+`<div class="row heading seriesTitle"><h2>${title}</h2><small>${num} ${word}</small></div>`+
+ `<div class="row sorter"><select aria-label="Сортировка" id="sort">${['По умолчанию','Сначала дешевле','Сначала дороже'].map((t,i)=>`<option value="${['default','asc','desc'][i]}" ${sort===['default','asc','desc'][i]?'selected':''}>${t}</option>`).join('')}</select>${tools}</div>`+
 (a.length?family?listPage(a):grid(a):empty('Ничего не нашлось'))
 }
 
@@ -720,8 +736,6 @@ function render(reset=false){
  if(reset){
   scrollTo(0,history.state?.position||0)
   const content=$('.kits, .detail .gallery, .basket, .comparison, .finder, main>.grid,.branches')
-  const selectedTab=$('.familyNav [aria-current]')
-  if(selectedTab){const strip=selectedTab.parentElement;strip.scrollLeft=selectedTab.offsetLeft-strip.offsetLeft-(strip.clientWidth-selectedTab.offsetWidth)/2}
   if(!$('#hero')&&content)motion(content,[{opacity:.55,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],210)
  }
 }
@@ -762,6 +776,7 @@ document.addEventListener('change',e=>{
  const el=e.target
 
  if(el.id==='memory'||el.id==='connection'){applyFilters();return}
+ if(el.id==='chooseSeries'){go('#catalog/'+el.value);return}
  if(el.id==='sort'){sort=el.value;filterCatalog()}
  if(el.id==='trade'){trade=el.checked;if(!trade)deviceInfo=null;save();render()}
  if(el.name==='delivery'){delivery=Number(el.value);save();render()}
